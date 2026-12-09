@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MSBA 6660 Session 2: How Neural Networks Learn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f4f2; --surface:#ffffff; --ink:#221a1b; --muted:#5d5657; --line:#d9d6d3;
+  --maroon:#73000a; --maroon-ink:#73000a; --gold:#b59a57; --gold-soft:#efe6cf; --teal:#527b82; --teal-soft:#dde8e9;
+  --good:#2f6b3a; --good-soft:#dcefdf; --bad:#9a3412; --bad-soft:#fbe4d8;
+  --display:'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --body:'Atkinson Hyperlegible', 'Segoe UI', Arial, sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1b1617; --surface:#262021; --ink:#f1ebe8; --muted:#b9afad; --line:#433a3b;
+    --maroon:#8f1a26; --maroon-ink:#e8858e; --gold:#cdb57a; --gold-soft:#3a3222; --teal:#7fa7ad; --teal-soft:#24363a;
+    --good:#8fd19b; --good-soft:#1f3624; --bad:#f4a582; --bad-soft:#3e2519;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1b1617; --surface:#262021; --ink:#f1ebe8; --muted:#b9afad; --line:#433a3b;
+  --maroon:#8f1a26; --maroon-ink:#e8858e; --gold:#cdb57a; --gold-soft:#3a3222; --teal:#7fa7ad; --teal-soft:#24363a;
+  --good:#8fd19b; --good-soft:#1f3624; --bad:#f4a582; --bad-soft:#3e2519;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:clamp(17px,1.35vw,22px);line-height:1.5;display:flex;flex-direction:column}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+header.bar{display:flex;align-items:center;justify-content:space-between;padding:12px clamp(16px,4vw,48px);border-bottom:4px solid var(--gold);background:var(--maroon);color:#fff}
+header.bar .course{font-family:var(--display);font-weight:700;letter-spacing:.01em}
+header.bar .tools{display:flex;gap:8px}
+header.bar button{background:transparent;border:1px solid rgba(255,255,255,.5);border-radius:6px;padding:4px 12px;font-size:.8em;color:#fff}
+
+main{flex:1;position:relative;overflow:hidden}
+.slide{position:absolute;inset:0;overflow-y:auto;padding:clamp(20px,4vh,48px) clamp(16px,5vw,72px) 32px;display:none}
+.slide.active{display:block}
+.inner{max-width:1120px;margin:0 auto}
+@media (prefers-reduced-motion:no-preference){.slide.active .inner{animation:in .35s ease-out}}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0 0 .4em}
+h1{font-size:clamp(40px,5.6vw,84px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(30px,3.6vw,54px);font-weight:800;letter-spacing:-.01em;color:var(--maroon-ink)}
+h3{font-size:1.15em;font-weight:700}
+p{margin:0 0 .8em;max-width:68ch}
+.lede{font-size:1.2em;color:var(--muted)}
+.kicker{font-family:var(--display);font-weight:700;color:var(--teal);margin-bottom:.5em}
+
+/* title slide */
+.title-slide .inner{display:flex;flex-direction:column;justify-content:center;min-height:100%}
+.title-slide h1 span{display:block;color:var(--maroon-ink)}
+.agenda{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:1.5em}
+.agenda div{border-top:4px solid var(--gold);padding-top:8px}
+
+/* chips / poll */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:1em 0}
+.chip{border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 18px}
+.chip[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-soft);font-weight:700}
+.bignum{font-family:var(--display);font-weight:800;font-size:clamp(56px,7vw,110px);color:var(--maroon-ink);line-height:1}
+
+/* reveal cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:1em}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;text-align:left;width:100%}
+.card .back{display:none;margin-top:.5em;color:var(--muted)}
+.card[aria-expanded="true"] .back{display:block}
+.card[aria-expanded="true"]{border-color:var(--teal)}
+.card .hint{font-size:.8em;color:var(--teal);margin-top:.4em}
+.cardtxt{margin:.5em 0 0;color:var(--muted)}
+.dtab.ctab td,.dtab.ctab td:nth-child(n+2){text-align:left}
+.dtab.ctab th[scope=row]{background:var(--surface);white-space:nowrap}
+.dtab.ctab thead th{white-space:normal}
+.card[aria-expanded="true"] .hint{display:none}
+
+/* the framework band: signature visual */
+.band{margin:1.4em 0 .6em}
+.band-row{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.comp{background:var(--surface);border:2px solid var(--line);border-radius:8px;padding:14px 10px;text-align:center;font-family:var(--display);font-weight:700;font-size:1.05em}
+.comp small{display:block;font-family:var(--body);font-weight:400;font-size:.72em;color:var(--muted);margin-top:4px}
+.comp.tech{border-color:var(--teal)}
+.comp.human{border-color:var(--gold)}
+.brackets{display:grid;grid-template-columns:repeat(5,1fr);column-gap:6px;margin-top:10px}
+.brk{border:3px solid;border-top:none;height:22px;border-radius:0 0 8px 8px;position:relative;margin-bottom:34px}
+.brk span{position:absolute;left:50%;top:100%;transform:translateX(-50%);font-family:var(--display);font-weight:800;padding-top:4px}
+.it{grid-column:1 / span 3;grid-row:1;border-color:var(--teal);color:var(--teal)}
+.is{grid-column:1 / span 5;grid-row:2;border-color:var(--maroon-ink);color:var(--maroon-ink)}
+.toggle{display:flex;gap:8px;margin:1em 0}
+.toggle button{border:2px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 18px;font-weight:700}
+.toggle button[aria-pressed="true"]{background:var(--maroon);border-color:var(--maroon);color:#fff}
+.band.show-it .comp.human{opacity:.25}
+.band.show-it .is-l{visibility:hidden}
+.band.show-is .it-l{visibility:hidden}
+.band-detail{background:var(--surface);border-left:6px solid var(--gold);padding:14px 18px;border-radius:0 8px 8px 0;min-height:4em}
+.band-row .comp{cursor:pointer}
+.band-row .comp[aria-pressed="true"]{background:var(--gold-soft)}
+
+/* sort activity */
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:56px;padding:12px;border:2px dashed var(--line);border-radius:10px;margin:1em 0}
+.item{background:var(--surface);border:2px solid var(--line);border-radius:8px;padding:8px 14px;font-size:.92em}
+.item[aria-pressed="true"]{border-color:var(--maroon-ink);box-shadow:0 0 0 3px var(--gold)}
+.item.right{border-color:var(--good);background:var(--good-soft)}
+.item.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.bins{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.bin{background:var(--surface);border:2px solid var(--line);border-radius:10px;padding:10px;min-height:170px;display:flex;flex-direction:column;gap:6px;text-align:left}
+.bin-title{font-family:var(--display);font-weight:800;text-align:center;padding-bottom:6px;border-bottom:3px solid var(--teal)}
+.bin.h .bin-title{border-color:var(--gold)}
+.bin.drop{background:var(--teal-soft)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:1em}
+.btn{background:var(--maroon);color:#fff;border:none;border-radius:8px;padding:10px 20px;font-weight:700}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.feedback{font-weight:700}
+@media (max-width:760px){.bins,.band-row{grid-template-columns:1fr 1fr}.brackets{display:none}}
+
+/* tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:1em 0 0}
+.tabs button{border:2px solid var(--line);border-bottom:none;background:var(--bg);border-radius:8px 8px 0 0;padding:8px 16px;font-weight:700}
+.tabs button[aria-selected="true"]{background:var(--surface);border-color:var(--teal)}
+.panel{background:var(--surface);border:2px solid var(--teal);border-radius:0 10px 10px 10px;padding:18px 22px}
+.panel dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 20px;margin:0}
+.panel dt{font-family:var(--display);font-weight:700}
+.panel dd{margin:0}
+
+/* quiz + scenario */
+.q{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin-bottom:16px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:.6em}
+.opt{border:2px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 16px;text-align:left}
+.opt.right{border-color:var(--good);background:var(--good-soft);font-weight:700}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.explain{margin-top:.6em;display:none}
+.explain.on{display:block}
+.clock{font-family:var(--display);font-weight:800;color:var(--teal)}
+.stars{font-size:1.8em;letter-spacing:.1em;color:var(--gold)}
+.scene{background:var(--surface);border-radius:10px;border:1px solid var(--line);padding:22px 26px}
+.meter{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0 16px}
+.meter span{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+
+.strat{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:1em}
+.strat div{background:var(--surface);border-top:5px solid var(--teal);padding:16px;border-radius:0 0 8px 8px}
+.warn{background:var(--gold-soft);border-left:6px solid var(--gold);padding:14px 18px;border-radius:0 8px 8px 0;margin-top:1.2em}
+textarea{width:100%;min-height:110px;font:inherit;padding:12px;border-radius:8px;border:2px solid var(--line);background:var(--surface);color:var(--ink)}
+
+.logtop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;border-bottom:4px solid var(--gold);padding-bottom:16px}
+.logit{color:var(--maroon-ink);margin:0;font-size:clamp(56px,7vw,110px)}
+.logtop .lede{margin:0}
+.entryhead{background:var(--surface);border:2px solid var(--ink);border-radius:4px;padding:12px 18px;display:flex;flex-direction:column;gap:6px;min-width:280px}
+.blank{display:inline-block;width:150px;border-bottom:2px solid var(--muted);height:1.1em;vertical-align:bottom}
+.qstrip{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:18px 0}
+.qstrip div{font-family:var(--display);font-weight:800;text-align:center;padding:10px 6px;border-radius:6px;border:2px solid var(--line);color:var(--muted);opacity:.55}
+.qstrip div.on{border-color:var(--maroon);background:var(--maroon);color:#fff;opacity:1}
+.qstrip small{display:block;font-family:var(--body);font-weight:400;font-size:.7em;margin-top:2px}
+.prompts{display:flex;flex-direction:column;gap:12px}
+.prompts div{display:flex;gap:16px;align-items:baseline;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 18px}
+.prompts p{margin:0}
+.tag{font-family:var(--display);font-weight:800;color:var(--maroon-ink);min-width:5.5em}
+.note{color:var(--muted);margin-top:12px}
+@media (max-width:760px){.qstrip{grid-template-columns:1fr 1fr}.prompts div{flex-direction:column;gap:4px}}
+.weekgoals{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:1em}
+.wg{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--maroon);border-radius:0 0 10px 10px;padding:18px 22px}
+.wg.excel,.wg.analytics{border-top-color:var(--teal)}
+.wg h3{color:var(--maroon-ink)}
+.wg.excel h3,.wg.analytics h3{color:var(--teal)}
+.wg p{margin:0}
+@media (max-width:760px){.weekgoals{grid-template-columns:1fr}}
+.dilist{display:flex;flex-direction:column;gap:10px;margin-top:1em}
+.di{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--line);border-radius:0 8px 8px 0;padding:12px 18px;display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:center}
+.di p{margin:0}
+.di .diwhy{grid-column:1 / -1;color:var(--muted);display:none;font-size:.92em}
+.di.done .diwhy{display:block}
+.di.ok{border-left-color:var(--good)}
+.di.no{border-left-color:var(--bad)}
+.dibtns{display:flex;gap:6px}
+.dibtns button{border:2px solid var(--line);background:var(--bg);border-radius:6px;padding:6px 14px;font-weight:700}
+.dibtns button.picked{border-color:var(--ink)}
+.chip.right{border-color:var(--good);background:var(--good-soft)}
+.chip.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.chip.missed{border-style:dashed;border-color:var(--good)}
+.steps{display:flex;flex-direction:column;gap:8px}
+.steps label{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 14px;cursor:pointer}
+.steps input{width:22px;height:22px;flex:none;margin-top:3px;accent-color:var(--maroon)}
+.steps label:has(input:checked){opacity:.6}
+code{font-family:Consolas,'Courier New',monospace;background:var(--gold-soft);padding:1px 6px;border-radius:4px}
+.xl{border:2px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface);margin-top:1em;font-size:.85em}
+.xl .hs{background:transparent;border:2px solid transparent;border-radius:4px;cursor:pointer;text-align:left}
+.xl .hs:hover,.xl .hs.on{border-color:var(--gold);background:var(--gold-soft)}
+.xl-title{background:#1f6e43;color:#fff;padding:6px 10px}
+.xl-title .hs{color:#fff;font-weight:700}
+.xl-title .hs.on,.xl-title .hs:hover{color:var(--ink)}
+.xl-tabs{display:flex;gap:18px;width:100%;padding:6px 10px;flex-wrap:wrap}
+.xl-tabs .sel{font-weight:700;border-bottom:3px solid #1f6e43}
+.xl-ribbon{display:flex;gap:10px;width:100%;padding:10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.xl-ribbon span{border:1px solid var(--line);border-radius:4px;padding:10px 14px;background:var(--bg)}
+.xl-fbar{display:flex;gap:8px;align-items:center;padding:6px 10px;border-bottom:1px solid var(--line)}
+.xl-fbar .nb{width:70px;border:1px solid var(--line)}
+.xl-fbar .fb{flex:1;border:1px solid var(--line);font-family:Consolas,'Courier New',monospace}
+.fx{font-style:italic;color:var(--muted)}
+.xl-grid{display:grid;grid-template-columns:44px repeat(4,1fr)}
+.xl-grid>*{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:4px 8px;min-height:32px}
+.xl-grid .xh{background:var(--bg);text-align:center;color:var(--muted);font-weight:700;border-radius:0}
+.xl-grid .n{text-align:right}
+.xl-grid .active{outline:3px solid #1f6e43;outline-offset:-3px}
+.xl-sheets{display:flex;gap:10px;align-items:center;padding:6px 10px;background:var(--bg)}
+.xl-sheets .hs{font-weight:700;border-bottom:3px solid #1f6e43}
+.xlsplit{display:grid;grid-template-columns:minmax(260px,1fr) 1.4fr;gap:24px;align-items:start}
+.dtab{border-collapse:collapse;background:var(--surface);width:100%}
+.dtab th,.dtab td{border:1px solid var(--line);padding:6px 12px;text-align:left}
+.dtab th{background:var(--teal-soft)}
+.dtab td:nth-child(n+2){text-align:right}
+.check{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:1.2em;background:var(--surface);border:2px solid var(--teal);border-radius:10px;padding:14px 18px}
+.check input{font:inherit;padding:8px 12px;border-radius:6px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:9em}
+.aibox{background:var(--surface);border:2px solid var(--line);border-radius:10px;padding:16px 20px;display:flex;flex-wrap:wrap;gap:4px;margin-top:1em}
+.ais{background:transparent;border:2px solid transparent;border-radius:6px;padding:4px 6px;text-align:left}
+.ais.flag{background:var(--gold-soft);border-color:var(--gold)}
+.ais.hit{background:var(--good-soft);border-color:var(--good)}
+.ais.miss{border-style:dashed;border-color:var(--bad)}
+.ais.false{background:var(--bad-soft);border-color:var(--bad)}
+#aiWhy p{background:var(--surface);border-left:6px solid var(--gold);padding:10px 16px;border-radius:0 8px 8px 0;margin-top:10px}
+.flow3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:1em}
+.flow3>div{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--maroon);border-radius:0 0 10px 10px;padding:16px 18px}
+.flow3>div:nth-child(2){border-top-color:var(--teal)}
+.flow3>div:nth-child(3){border-top-color:var(--gold)}
+.flow3 .steps label{font-size:.9em;padding:8px 10px}
+.prompt{font-family:Consolas,'Courier New',monospace;font-size:.85em;background:var(--bg);border:1px dashed var(--muted);border-radius:6px;padding:10px;margin:8px 0}
+@media (max-width:900px){.xlsplit,.flow3{grid-template-columns:1fr}.di{grid-template-columns:1fr}}
+.kbd-out{background:var(--gold-soft);border-left:6px solid var(--gold);border-radius:0 8px 8px 0;padding:12px 16px;margin:0 0 12px}
+kbd{font-family:Consolas,'Courier New',monospace;background:var(--surface);border:1px solid var(--muted);border-bottom-width:3px;border-radius:5px;padding:1px 8px;font-size:.95em}
+footer.nav{display:flex;align-items:center;gap:12px;padding:10px clamp(16px,4vw,48px);border-top:1px solid var(--line);background:var(--surface)}
+footer.nav .navbtn{background:var(--maroon);color:#fff;border:none;border-radius:8px;padding:8px 18px;font-weight:700;min-width:96px}
+footer.nav .navbtn:disabled{opacity:.35;cursor:default}
+.dots{flex:1;display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+.dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--muted);background:transparent;padding:0}
+.dot[aria-current="true"]{background:var(--maroon-ink);border-color:var(--maroon-ink)}
+.count{font-size:.8em;color:var(--muted);min-width:4em;text-align:right}
+.steps label>span{flex:1}
+
+.tbd{background:var(--gold-soft);border:2px dashed var(--gold);border-radius:6px;padding:0 8px;font-weight:700}
+a{color:var(--maroon-ink)}
+.gbars{display:flex;flex-direction:column;gap:12px;margin-top:1em}
+.gb{display:grid;grid-template-columns:minmax(200px,1.3fr) 3fr 56px;gap:14px;align-items:center}
+.gb .bar{background:var(--line);border-radius:6px;height:20px;overflow:hidden}
+.gb .bar i{display:block;height:100%;background:var(--maroon)}
+.gb b{font-family:var(--display);text-align:right}
+@media (max-width:760px){.gb{grid-template-columns:1fr 56px}.gb .bar{grid-column:1 / -1;order:3}}
+
+/* ---- MSBA 6660 additions ---- */
+.inner.wide{max-width:1400px}
+a.btn{text-decoration:none;display:inline-block}
+.pg{width:100%;height:min(70vh,700px);border:2px solid var(--line);border-radius:10px;background:#fff;margin-top:10px}
+.pgbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:.6em}
+.pgbar .lbl{font-family:var(--display);font-weight:700;color:var(--teal)}
+.qstrip.nine{grid-template-columns:repeat(9,1fr)}
+.qstrip.nine div{font-size:.8em}
+@media (max-width:900px){.qstrip.nine{grid-template-columns:repeat(3,1fr)}}
+.lab{display:grid;grid-template-columns:minmax(280px,1fr) 1.2fr;gap:24px;align-items:start;margin-top:1em}
+@media (max-width:900px){.lab{grid-template-columns:1fr}}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 20px}
+.ctl{display:grid;grid-template-columns:8.5em 1fr 3.5em;gap:10px;align-items:center;margin:8px 0}
+.ctl b{font-family:var(--display);text-align:right}
+input[type=range]{width:100%;accent-color:var(--maroon)}
+select{font:inherit;padding:6px 10px;border-radius:6px;border:2px solid var(--line);background:var(--surface);color:var(--ink)}
+.cust{display:grid;grid-template-columns:1fr 4.5em;gap:4px 14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--line);border-radius:0 8px 8px 0;padding:10px 16px;margin-bottom:10px}
+.cust small{color:var(--muted);display:block}
+.cust .val{font-family:var(--display);font-weight:800;font-size:1.5em;color:var(--maroon-ink);text-align:right}
+.cust .bar{grid-column:1 / -1;height:10px;background:var(--line);border-radius:6px;overflow:hidden}
+.cust .bar i{display:block;height:100%;background:var(--maroon);width:0;transition:width .15s}
+.cust.ok{border-left-color:var(--good)}
+.cust.no{border-left-color:var(--bad)}
+.formula{font-family:Consolas,'Courier New',monospace;background:var(--bg);border:1px dashed var(--muted);border-radius:6px;padding:8px 12px;margin:10px 0;font-size:.9em}
+svg.plot{width:100%;height:auto;display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+svg.plot text{font-family:var(--body);font-size:12px;fill:var(--muted)}
+.legend{display:flex;gap:20px;flex-wrap:wrap;font-size:.85em;color:var(--muted);margin:.6em 0}
+.sw{display:inline-block;width:30px;height:0;border-top:3px solid var(--teal);vertical-align:middle;margin-right:6px}
+.sw.v{border-top:3px dashed var(--maroon-ink)}
+.curves{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:.6em}
+@media (max-width:900px){.curves{grid-template-columns:1fr}}
+.cv{background:var(--surface);border:2px solid var(--line);border-radius:10px;padding:12px}
+.cv svg.plot{border:none}
+.cv.ok{border-color:var(--good)}
+.cv.no{border-color:var(--bad)}
+.cv .dibtns{flex-wrap:wrap;margin-top:8px}
+.cv .diwhy{display:none;color:var(--muted);font-size:.9em;margin:8px 0 0}
+.cv.ok .diwhy{display:block}
+.bins.two{grid-template-columns:1fr 1fr}
+.fp{list-style:none;padding:0;margin:1em 0;display:flex;flex-direction:column;gap:8px}
+.fp li{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--line);border-radius:0 8px 8px 0;padding:10px 16px;opacity:.28}
+.fp li.on{opacity:1;border-left-color:var(--teal)}
+.fp li b{font-family:var(--display)}
+.probs{display:grid;grid-template-columns:5.5em 1fr 3em;gap:4px 10px;align-items:center;margin-top:6px;font-size:.9em}
+.probs .bar{height:12px;background:var(--line);border-radius:6px;overflow:hidden}
+.probs .bar i{display:block;height:100%;background:var(--teal)}
+.probs .truth{font-weight:700;color:var(--maroon-ink)}
+.readout{font-family:var(--display);font-weight:800;font-size:1.5em;color:var(--maroon-ink)}
+.stat{display:flex;gap:24px;flex-wrap:wrap;margin:.6em 0}
+.stat div{font-size:.85em;color:var(--muted)}
+.stat b{display:block;font-family:var(--display);font-size:1.5em;color:var(--ink)}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="course">MSBA 6660 / Session 2</div>
+  <div class="tools">
+    <button id="fsBtn" type="button" title="Full screen (F)">Full screen</button>
+  </div>
+</header>
+
+<main id="deck">
+
+<!-- 1 Title -->
+<section class="slide title-slide" data-title="Session 2">
+  <div class="inner">
+    <div class="kicker">Session 2 of 9 &middot; Deep Learning for Business</div>
+    <h1>How does a neural network<span>actually learn?</span></h1>
+    <p class="lede">Tonight you'll train a network before you define one. Then we'll open it up: what a neuron computes, how a network measures its own mistakes, how it corrects them, and which settings you control when training goes wrong.</p>
+    <p>Dr. Katelyn Walls &middot; Love School of Business</p>
+    <div class="agenda">
+      <div><h3>Explore</h3>Train a network in the browser</div>
+      <div><h3>Define</h3>Neurons, layers, and parameters</div>
+      <div><h3>Compute</h3>Forward propagation and loss</div>
+      <div><h3>Learn</h3>Gradient descent and backpropagation</div>
+      <div><h3>Tune</h3>Activations and optimizers</div>
+      <div><h3>Diagnose</h3>Reading learning curves</div>
+      <div><h3>Decide</h3>Train your own, or use a pretrained model?</div>
+      <div><h3>Build</h3>Your first network in Colab</div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 Where we are -->
+<section class="slide" data-title="Where we are">
+  <div class="inner">
+    <div class="kicker">Orientation</div>
+    <h2>Session 2 is the engine room for everything that follows</h2>
+    <p>Every model in this course, from image classifiers to large language models, is trained the way you'll see tonight. Later sessions change the shape of the network. The learning process stays the same.</p>
+    <div class="qstrip nine" aria-label="Course map">
+      <div>1<small>Machine learning review</small></div>
+      <div class="on">2<small>How networks learn</small></div>
+      <div>3<small>Computer vision</small></div>
+      <div>4<small>Text as data</small></div>
+      <div>5<small>Language models and transformers</small></div>
+      <div>6<small>Pretrained models at work</small></div>
+      <div>7<small>Project lifecycle</small></div>
+      <div>8<small>RAG and agents</small></div>
+      <div>9<small>Deployment and wrap-up</small></div>
+    </div>
+    <div class="flow3">
+      <div><h3>Last session</h3><p>Supervised and unsupervised learning, overfitting and underfitting, and why accuracy alone can mislead you.</p></div>
+      <div><h3>Tonight</h3><p>What a neural network is, how it learns from its errors, and how to tell whether training is going well.</p></div>
+      <div><h3>Next session</h3><p>Computer vision. We give the network eyes with convolutional layers, then reuse someone else's trained model.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 Warm-up -->
+<section class="slide" data-title="Warm-up">
+  <div class="inner">
+    <div class="kicker">Warm-up</div>
+    <h2>Three questions from last session</h2>
+    <div class="q" data-quiz>
+      <p><b>1.</b> A churn model scores 99% accuracy on training data and 71% on new customers. What is happening?</p>
+      <div class="opts">
+        <button class="opt">Underfitting</button>
+        <button class="opt" data-right>Overfitting</button>
+        <button class="opt">The test data is wrong</button>
+      </div>
+      <p class="explain">The model memorized the training customers instead of learning patterns that carry over. Keep this in mind tonight: neural networks are very good at memorizing.</p>
+    </div>
+    <div class="q" data-quiz>
+      <p><b>2.</b> Only 2% of transactions are fraud. A model that labels everything "not fraud" is 98% accurate. Which metric exposes the problem?</p>
+      <div class="opts">
+        <button class="opt">Accuracy on a larger test set</button>
+        <button class="opt" data-right>Recall for the fraud class</button>
+        <button class="opt">Training time</button>
+      </div>
+      <p class="explain">Recall asks how many of the real fraud cases the model caught. Here it caught none, so recall is zero.</p>
+    </div>
+    <div class="q" data-quiz>
+      <p><b>3.</b> You have 40,000 customer reviews, each already tagged positive, neutral, or negative. What kind of learning problem is predicting the tag?</p>
+      <div class="opts">
+        <button class="opt" data-right>Supervised classification</button>
+        <button class="opt">Supervised regression</button>
+        <button class="opt">Unsupervised clustering</button>
+      </div>
+      <p class="explain">There are labels, and the labels are categories. We'll use this exact problem later tonight.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4 Explore: playground -->
+<section class="slide" data-title="Explore: train a network">
+  <div class="inner wide">
+    <div class="kicker">Explore</div>
+    <h2>Train a network before you know what one is</h2>
+    <p>Each dot is a customer. Orange and blue are two outcomes, such as "left" and "stayed." Your job is to get the background colors to match the dots. <b>Write your prediction before you press play.</b></p>
+    <div class="steps">
+      <label><input type="checkbox"><span><b>Round 1.</b> Load "Circle, no hidden layer." Predict: can it separate the two colors? Press play for about 200 epochs and watch the test loss.</span></label>
+      <label><input type="checkbox"><span><b>Round 2.</b> Load "Circle, one hidden layer." Same data. Predict what changes, then run it.</span></label>
+      <label><input type="checkbox"><span><b>Round 3.</b> Load "Spiral challenge." Get test loss under 0.1 with as few neurons as you can. Add layers, neurons, or input features.</span></label>
+    </div>
+    <div class="pgbar">
+      <span class="lbl">Load a setup:</span>
+      <button class="btn ghost" type="button" data-pg="pg1" data-preset="circle0">Circle, no hidden layer</button>
+      <button class="btn ghost" type="button" data-pg="pg1" data-preset="circle1">Circle, one hidden layer</button>
+      <button class="btn ghost" type="button" data-pg="pg1" data-preset="spiral">Spiral challenge</button>
+      <a class="btn" id="pg1Link" href="https://playground.tensorflow.org/" target="_blank" rel="noopener">Open in a new tab</a>
+    </div>
+    <iframe class="pg" id="pg1" title="TensorFlow Playground" data-preset="circle0" loading="lazy"></iframe>
+    <p class="note">The tool is TensorFlow Playground, a free open-source project. If the frame above stays blank, use "Open in a new tab."</p>
+  </div>
+</section>
+
+<!-- 5 Debrief vocabulary -->
+<section class="slide" data-title="Debrief">
+  <div class="inner">
+    <div class="kicker">Define</div>
+    <h2>You just used most of the vocabulary of deep learning</h2>
+    <p>Every control you touched has a name. These are the same choices an analytics team makes on a real project.</p>
+    <div style="overflow-x:auto;margin-top:1em">
+    <table class="dtab ctab">
+      <thead><tr><th scope="col">What you did</th><th scope="col">What it's called</th><th scope="col">What it means on a project</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Chose X1, X2, and other inputs</th><td>Features</td><td>The data you feed the model about each customer, review, or image.</td></tr>
+        <tr><th scope="row">Added columns of circles</th><td>Hidden layers and neurons</td><td>The model's capacity. More capacity fits harder patterns and costs more to train.</td></tr>
+        <tr><th scope="row">Watched line thickness change</th><td>Weights (parameters)</td><td>The numbers the model learns. Training means finding good values for them.</td></tr>
+        <tr><th scope="row">Picked Tanh or ReLU</th><td>Activation function</td><td>What lets the network bend its decision boundary instead of drawing a straight line.</td></tr>
+        <tr><th scope="row">Watched the counter climb</th><td>Epochs</td><td>One epoch is one full pass through the training data.</td></tr>
+        <tr><th scope="row">Watched two numbers fall</th><td>Training loss and test loss</td><td>How wrong the model is on data it has seen, and on data it hasn't.</td></tr>
+        <tr><th scope="row">Set a small decimal</th><td>Learning rate</td><td>How big a correction the model makes after each mistake.</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="warn"><b>Discuss with a neighbor:</b> in Round 1, why couldn't the network separate a circle no matter how long it trained?</div>
+  </div>
+</section>
+
+<!-- 6 Why deep learning -->
+<section class="slide" data-title="Why deep learning">
+  <div class="inner">
+    <div class="kicker">Define</div>
+    <h2>Deep learning earns its cost on unstructured data</h2>
+    <p>Most business data that fits in a spreadsheet is handled well by the models you already know. Text, images, audio, and video are different, because nobody can hand-write the features.</p>
+    <div class="flow3">
+      <div><h3>Classic machine learning</h3><p>You design the features: recency, frequency, basket size. The model learns how to weigh them. Strong on structured data, and easier to explain.</p></div>
+      <div><h3>Deep learning</h3><p>You supply raw data and labels. The network learns the features <i>and</i> how to weigh them. This is why it works on reviews, photos, and call recordings.</p></div>
+      <div><h3>What it costs you</h3><p>More data, more computing power, more tuning, and a model that is harder to explain to a regulator or a client.</p></div>
+    </div>
+    <div class="q" data-quiz style="margin-top:1.2em">
+      <p><b>Which of these is the best first candidate for deep learning?</b></p>
+      <div class="opts">
+        <button class="opt">Forecasting monthly revenue from three years of sales totals</button>
+        <button class="opt" data-right>Routing 50,000 support emails a month to the right team</button>
+        <button class="opt">Segmenting customers by age, income, and region</button>
+      </div>
+      <p class="explain">The emails are unstructured text at high volume. The other two are structured problems where simpler models are usually cheaper and just as good.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 Hierarchy of features -->
+<section class="slide" data-title="Layers build features">
+  <div class="inner">
+    <div class="kicker">Define</div>
+    <h2>Each layer builds on the one before it</h2>
+    <p>"Deep" means many layers. Early layers pick up small, simple patterns. Later layers combine them into something a person would recognize. Nobody programs these features. They emerge during training.</p>
+    <div class="tabs" role="tablist" data-tabs="hier">
+      <button role="tab" aria-selected="true" data-t="0">An image: is this a face?</button>
+      <button role="tab" aria-selected="false" data-t="1">A review: is this customer unhappy?</button>
+    </div>
+    <div class="panel" role="tabpanel" id="hierPanel"></div>
+    <p class="note">Each layer's output becomes the next layer's input, so the final answer is a function of a function of a function of the raw data.</p>
+  </div>
+</section>
+
+<!-- 8 Neuron -->
+<section class="slide" data-title="One neuron">
+  <div class="inner">
+    <div class="kicker">Define</div>
+    <h2>A neuron is a weighted vote followed by a squeeze</h2>
+    <p>Harbor &amp; Pine, an online home-goods retailer, wants to flag customers likely to leave. One neuron takes two inputs, multiplies each by a weight, adds a bias, and passes the total through an activation function.</p>
+    <div class="lab">
+      <div class="box">
+        <h3>Set the neuron</h3>
+        <div class="ctl"><label for="nW1">Weight on support tickets</label><input id="nW1" type="range" min="-6" max="6" step="0.5" value="0"><b id="nW1v">0</b></div>
+        <div class="ctl"><label for="nW2">Weight on days since last order</label><input id="nW2" type="range" min="-6" max="6" step="0.5" value="0"><b id="nW2v">0</b></div>
+        <div class="ctl"><label for="nB">Bias</label><input id="nB" type="range" min="-6" max="6" step="0.5" value="0"><b id="nBv">0</b></div>
+        <div class="ctl"><label for="nAct">Activation</label><select id="nAct"><option value="sigmoid">Sigmoid</option><option value="relu">ReLU</option><option value="tanh">Tanh</option><option value="linear">Linear (none)</option></select><span></span></div>
+        <div class="formula" id="nFormula"></div>
+        <p class="note">Inputs are scaled from 0 (low) to 1 (high).</p>
+      </div>
+      <div>
+        <div id="nCusts"></div>
+        <div class="warn"><b>Your target:</b> using Sigmoid, make the at-risk customer score above 0.90 and the loyal customer score below 0.10.</div>
+        <div class="actions"><button class="btn" id="nCheck" type="button">Check my neuron</button><span class="feedback" id="nFb" aria-live="polite"></span></div>
+      </div>
+    </div>
+    <p class="note">You just did by hand what training does automatically: adjust weights and a bias until the outputs match what you wanted.</p>
+  </div>
+</section>
+
+<!-- 9 Network & parameters -->
+<section class="slide" data-title="From neuron to network">
+  <div class="inner">
+    <div class="kicker">Define</div>
+    <h2>A network is many neurons, and its size is counted in parameters</h2>
+    <p>Stack neurons side by side and you have a layer. Stack layers and you have a network. Every connection has a weight, and every neuron has a bias. Together those are the model's <b>parameters</b>.</p>
+    <div class="cards">
+      <div class="card"><h3>Input layer</h3><p class="cardtxt">One value per feature. It holds data and computes nothing.</p></div>
+      <div class="card"><h3>Hidden layers</h3><p class="cardtxt">Where the features get built. "Hidden" only means you don't see their outputs directly.</p></div>
+      <div class="card"><h3>Output layer</h3><p class="cardtxt">One neuron for a yes/no answer or a number. One neuron per category for a multi-class answer.</p></div>
+    </div>
+    <div class="q" data-quiz style="margin-top:1.2em">
+      <p><b>Count it:</b> a network has 2 inputs, one hidden layer of 4 neurons, and 1 output neuron. How many parameters does it learn?</p>
+      <div class="opts">
+        <button class="opt">7</button>
+        <button class="opt">12</button>
+        <button class="opt" data-right>17</button>
+      </div>
+      <p class="explain">Weights: 2 &times; 4 = 8 into the hidden layer, plus 4 &times; 1 = 4 into the output, for 12. Biases: 4 + 1 = 5. Total 17. The language models we reach in Session 5 have billions.</p>
+    </div>
+    <div class="warn"><b>Why a manager should care:</b> parameter count drives how much data you need, how long training takes, and what it costs to run the model for every customer request.</div>
+  </div>
+</section>
+
+<!-- 10 Forward propagation -->
+<section class="slide" data-title="Forward propagation and loss">
+  <div class="inner">
+    <div class="kicker">Compute</div>
+    <h2>Forward propagation: make a prediction, then measure how wrong it is</h2>
+    <p>Harbor &amp; Pine also wants to classify reviews as positive, neutral, or negative. Follow one review through an untrained network.</p>
+    <div class="lab">
+      <div>
+        <ol class="fp" id="fp">
+          <li><b>1. Input.</b> The review "Arrived late and the lamp was cracked" is converted to numbers. (How is Session 4.)</li>
+          <li><b>2. Hidden layers.</b> Each layer multiplies by its weights, adds biases, and applies its activation. The weights start out random.</li>
+          <li><b>3. Output.</b> The network produces three probabilities that add up to 1.
+            <div class="probs"><span>Positive</span><span class="bar"><i style="width:70%"></i></span><span>0.70</span><span class="truth">Negative</span><span class="bar"><i style="width:20%"></i></span><span>0.20</span><span>Neutral</span><span class="bar"><i style="width:10%"></i></span><span>0.10</span></div></li>
+          <li><b>4. Compare.</b> A person labeled this review Negative. The network gave the right answer only 0.20.</li>
+          <li><b>5. Loss.</b> A loss function turns that gap into one number: 1.61. Training exists to push this number down.</li>
+        </ol>
+        <div class="actions"><button class="btn" id="fpNext" type="button">Next step</button><button class="btn ghost" id="fpReset" type="button">Start over</button></div>
+      </div>
+      <div class="box">
+        <h3>Try the loss function yourself</h3>
+        <p>Slide the probability the network gives to the <b>correct</b> answer.</p>
+        <div class="ctl"><label for="lossP">Probability on the true label</label><input id="lossP" type="range" min="0.01" max="0.99" step="0.01" value="0.20"><b id="lossPv">0.20</b></div>
+        <p>Loss: <span class="readout" id="lossOut">1.61</span></p>
+        <p class="note" id="lossMsg"></p>
+        <div class="formula">loss = &minus;ln(probability on the true label)</div>
+        <p class="note">This is cross-entropy loss, the standard choice for classification. Notice it punishes confident wrong answers far more than hesitant ones.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 Gradient descent -->
+<section class="slide" data-title="Gradient descent">
+  <div class="inner">
+    <div class="kicker">Learn</div>
+    <h2>Learning means walking downhill on the loss</h2>
+    <p>Picture the loss as a landscape, with one weight on the horizontal axis. The network can't see the whole valley. It can only feel the slope where it stands and step downhill. The <b>learning rate</b> sets the size of each step.</p>
+    <div class="lab">
+      <div class="box">
+        <h3>Pick a learning rate</h3>
+        <div class="toggle" role="group" aria-label="Learning rate" id="gdLr">
+          <button type="button" data-lr="0.02" aria-pressed="false">0.02</button>
+          <button type="button" data-lr="0.3" aria-pressed="true">0.3</button>
+          <button type="button" data-lr="0.95" aria-pressed="false">0.95</button>
+          <button type="button" data-lr="1.05" aria-pressed="false">1.05</button>
+        </div>
+        <p><b>Predict first:</b> which of these reaches the bottom fastest? Which never gets there?</p>
+        <div class="actions">
+          <button class="btn" id="gdStep" type="button">Take one step</button>
+          <button class="btn ghost" id="gdRun" type="button">Take 10 steps</button>
+          <button class="btn ghost" id="gdReset" type="button">Reset</button>
+        </div>
+        <div class="stat"><div>Steps<b id="gdN">0</b></div><div>Loss<b id="gdL">12.25</b></div></div>
+        <p class="feedback" id="gdFb" aria-live="polite"></p>
+      </div>
+      <div>
+        <svg class="plot" id="gdPlot" viewBox="0 0 600 320" role="img" aria-label="Loss curve with the current weight marked"></svg>
+        <p class="note">This valley is a simple bowl so the idea is visible. A real network has millions of weights and a bumpier landscape, but each step works the same way.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 Backpropagation -->
+<section class="slide" data-title="Backpropagation">
+  <div class="inner">
+    <div class="kicker">Learn</div>
+    <h2>Backpropagation assigns blame for the error, layer by layer</h2>
+    <p>A network has thousands or billions of weights, not one. Backpropagation is the bookkeeping that works out, for every weight at once, which way to nudge it to reduce the loss.</p>
+    <div class="flow3">
+      <div><h3>1. Start at the error</h3><p>The loss says how wrong the output was. Begin at the output layer, where the mistake is visible.</p></div>
+      <div><h3>2. Pass blame backward</h3><p>Each weight gets a share of the blame based on how much it contributed to the error. That share is its <b>gradient</b>.</p></div>
+      <div><h3>3. Nudge every weight</h3><p>Move each weight a small step against its gradient. The step size is the learning rate.</p></div>
+    </div>
+    <div class="warn"><b>An analogy:</b> a late delivery gets traced back through the courier, the warehouse, and the supplier. Each one's process is adjusted in proportion to how much of the delay it caused. Nobody is fired, and everybody improves a little.</div>
+    <p class="note">The math behind step 2 is the chain rule from calculus. You won't compute it by hand in this course, and neither does anyone in industry: Keras and PyTorch do it for you. What you need is the picture above, because it explains why training fails in the ways you'll see after the break.</p>
+  </div>
+</section>
+
+<!-- 13 Training loop -->
+<section class="slide" data-title="The training loop">
+  <div class="inner">
+    <div class="kicker">Learn</div>
+    <h2>Training is one loop, repeated thousands of times</h2>
+    <div class="qstrip" aria-label="The training loop" style="grid-template-columns:repeat(4,1fr)">
+      <div class="on">PREDICT<small>Forward propagation on a batch</small></div>
+      <div class="on">MEASURE<small>Compute the loss</small></div>
+      <div class="on">BLAME<small>Backpropagation</small></div>
+      <div class="on">UPDATE<small>Nudge the weights</small></div>
+    </div>
+    <div class="cards">
+      <div class="card"><h3>Batch</h3><p class="cardtxt">A small group of examples processed together, often 32 to 256. The weights update once per batch.</p></div>
+      <div class="card"><h3>Iteration</h3><p class="cardtxt">One trip around the loop: one batch, one update.</p></div>
+      <div class="card"><h3>Epoch</h3><p class="cardtxt">One full pass through all the training data.</p></div>
+    </div>
+    <div class="q" data-quiz style="margin-top:1.2em">
+      <p><b>Work it out:</b> Harbor &amp; Pine trains on 10,000 reviews with a batch size of 100 for 5 epochs. How many times do the weights update?</p>
+      <div class="opts">
+        <button class="opt">5</button>
+        <button class="opt">100</button>
+        <button class="opt" data-right>500</button>
+        <button class="opt">50,000</button>
+      </div>
+      <p class="explain">10,000 &divide; 100 = 100 updates per epoch. Five epochs gives 500 updates.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 14 Quick check -->
+<section class="slide" data-title="Quick check">
+  <div class="inner">
+    <div class="kicker">Quick check</div>
+    <h2>Three questions before the break</h2>
+    <div class="q" data-quiz>
+      <p><b>1.</b> What does training actually change inside a network?</p>
+      <div class="opts">
+        <button class="opt">The number of layers</button>
+        <button class="opt" data-right>The weights and biases</button>
+        <button class="opt">The training data</button>
+      </div>
+      <p class="explain">The structure is your decision before training starts. Training only adjusts the parameters.</p>
+    </div>
+    <div class="q" data-quiz>
+      <p><b>2.</b> Your loss jumps around wildly and never settles. What do you try first?</p>
+      <div class="opts">
+        <button class="opt">Raise the learning rate</button>
+        <button class="opt" data-right>Lower the learning rate</button>
+        <button class="opt">Add more layers</button>
+      </div>
+      <p class="explain">The steps are overshooting the valley, as you saw with 0.95 and 1.05. Smaller steps let the network settle.</p>
+    </div>
+    <div class="q" data-quiz>
+      <p><b>3.</b> A colleague says, "Forward propagation is where the model learns." Are they right?</p>
+      <div class="opts">
+        <button class="opt">Yes. Each prediction improves the model.</button>
+        <button class="opt" data-right>No. Forward propagation only produces a prediction and a loss. Learning happens when the weights are updated.</button>
+      </div>
+      <p class="explain">This is also why using a trained model is cheap compared with training it. Using it is forward propagation only.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 15 Part 2 title -->
+<section class="slide" data-title="Training well">
+  <div class="inner">
+    <div class="kicker">Tune</div>
+    <h2>Four decisions shape whether training goes well</h2>
+    <p>The network learns its own weights. You choose everything else. These choices are called <b>hyperparameters</b>, and the next half of class is about the four that matter most.</p>
+    <div class="weekgoals">
+      <div class="wg"><h3>1. Activation function</h3><p>What gives the network the ability to learn curved, complex patterns.</p></div>
+      <div class="wg excel"><h3>2. Optimizer and learning rate</h3><p>The rule for turning gradients into weight updates, and the size of each step.</p></div>
+      <div class="wg"><h3>3. Monitoring</h3><p>Watching training and validation loss so you know what is happening while it runs.</p></div>
+      <div class="wg analytics"><h3>4. When to stop</h3><p>Ending training before the network starts memorizing.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 Activation functions -->
+<section class="slide" data-title="Activation functions">
+  <div class="inner">
+    <div class="kicker">Tune</div>
+    <h2>Without an activation function, a deep network is a straight line</h2>
+    <p>Stack any number of layers with no activation and the result is still one linear equation. That is why Round 1 could not separate the circle. The activation adds the bend.</p>
+    <div class="lab">
+      <div>
+        <div class="toggle" role="group" aria-label="Activation" id="actPick">
+          <button type="button" data-act="relu" aria-pressed="true">ReLU</button>
+          <button type="button" data-act="tanh" aria-pressed="false">Tanh</button>
+          <button type="button" data-act="sigmoid" aria-pressed="false">Sigmoid</button>
+          <button type="button" data-act="linear" aria-pressed="false">Linear</button>
+        </div>
+        <div class="band-detail" id="actDetail" aria-live="polite"></div>
+      </div>
+      <svg class="plot" id="actPlot" viewBox="0 0 400 260" role="img" aria-label="Plot of the selected activation function"></svg>
+    </div>
+    <div class="warn"><b>In practice:</b> use ReLU in hidden layers unless you have a reason not to. Use sigmoid on the output for a yes/no answer and softmax on the output for several categories.</div>
+  </div>
+</section>
+
+<!-- 17 Optimizers -->
+<section class="slide" data-title="Optimizers">
+  <div class="inner">
+    <div class="kicker">Tune</div>
+    <h2>The optimizer decides how to use each gradient</h2>
+    <p>Plain gradient descent takes the same size step everywhere. Newer optimizers adapt as they go, which usually means faster training and less tuning.</p>
+    <div class="tabs" role="tablist" data-tabs="opt">
+      <button role="tab" aria-selected="true" data-t="0">SGD</button>
+      <button role="tab" aria-selected="false" data-t="1">Momentum</button>
+      <button role="tab" aria-selected="false" data-t="2">RMSProp</button>
+      <button role="tab" aria-selected="false" data-t="3">Adam</button>
+    </div>
+    <div class="panel" role="tabpanel" id="optPanel"></div>
+    <div class="warn"><b>In practice:</b> start with Adam and its default learning rate. Change it only if the learning curves tell you to.</div>
+  </div>
+</section>
+
+<!-- 18 Learning curves -->
+<section class="slide" data-title="Learning curves">
+  <div class="inner">
+    <div class="kicker">Diagnose</div>
+    <h2>Learning curves tell you what is wrong before the metrics do</h2>
+    <p>Plot the loss after every epoch, once for the training data and once for validation data the network never trains on. Label each pattern.</p>
+    <div class="legend"><span><i class="sw"></i>Training loss</span><span><i class="sw v"></i>Validation loss</span></div>
+    <div class="curves" id="curves">
+      <div class="cv" data-ans="over"><svg class="plot" viewBox="0 0 300 170" data-curve="over" role="img" aria-label="Training loss keeps falling while validation loss falls, then rises"></svg>
+        <div class="dibtns"><button type="button" data-pick="healthy">Healthy</button><button type="button" data-pick="over">Overfitting</button><button type="button" data-pick="under">Underfitting</button></div>
+        <p class="diwhy">Training loss keeps improving while validation loss turns upward. The network is memorizing.</p></div>
+      <div class="cv" data-ans="under"><svg class="plot" viewBox="0 0 300 170" data-curve="under" role="img" aria-label="Both losses stay high and nearly flat"></svg>
+        <div class="dibtns"><button type="button" data-pick="healthy">Healthy</button><button type="button" data-pick="over">Overfitting</button><button type="button" data-pick="under">Underfitting</button></div>
+        <p class="diwhy">Both losses stay high. The network hasn't learned the pattern even on data it has seen.</p></div>
+      <div class="cv" data-ans="healthy"><svg class="plot" viewBox="0 0 300 170" data-curve="healthy" role="img" aria-label="Both losses fall and level off close together"></svg>
+        <div class="dibtns"><button type="button" data-pick="healthy">Healthy</button><button type="button" data-pick="over">Overfitting</button><button type="button" data-pick="under">Underfitting</button></div>
+        <p class="diwhy">Both losses fall and level off close together. This is what you want to see.</p></div>
+    </div>
+    <p class="note">Horizontal axis: epochs. Vertical axis: loss. The gap between the two lines is the thing to watch.</p>
+  </div>
+</section>
+
+<!-- 19 Remedies sort -->
+<section class="slide" data-title="Sort the remedies">
+  <div class="inner">
+    <div class="kicker">Diagnose</div>
+    <h2>Match each fix to the problem it solves</h2>
+    <p>Select a fix, then select the problem it addresses. On a computer you can also drag.</p>
+    <div class="pool" id="pool" aria-label="Fixes to sort">
+      <button class="item" draggable="true" data-ans="Overfitting" aria-pressed="false">Add dropout</button>
+      <button class="item" draggable="true" data-ans="Underfitting" aria-pressed="false">Add layers or neurons</button>
+      <button class="item" draggable="true" data-ans="Overfitting" aria-pressed="false">Stop training earlier</button>
+      <button class="item" draggable="true" data-ans="Underfitting" aria-pressed="false">Train for more epochs</button>
+      <button class="item" draggable="true" data-ans="Overfitting" aria-pressed="false">Collect more training data</button>
+      <button class="item" draggable="true" data-ans="Underfitting" aria-pressed="false">Add more informative features</button>
+      <button class="item" draggable="true" data-ans="Overfitting" aria-pressed="false">Add L2 regularization</button>
+      <button class="item" draggable="true" data-ans="Underfitting" aria-pressed="false">Reduce regularization</button>
+    </div>
+    <div class="bins two" id="bins">
+      <div class="bin" data-bin="Overfitting" role="button" tabindex="0"><div class="bin-title">Overfitting: memorizing</div></div>
+      <div class="bin h" data-bin="Underfitting" role="button" tabindex="0"><div class="bin-title">Underfitting: not learning enough</div></div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="sortCheck" type="button">Check my sort</button>
+      <button class="btn ghost" id="sortReset" type="button">Start over</button>
+      <span class="feedback" id="sortFb" aria-live="polite"></span>
+    </div>
+    <p class="note"><b>Dropout</b> switches off a random share of neurons on each training step, so the network can't lean on any single one. It is the most common guard against memorizing.</p>
+  </div>
+</section>
+
+<!-- 20 Early stopping -->
+<section class="slide" data-title="Early stopping">
+  <div class="inner">
+    <div class="kicker">Diagnose</div>
+    <h2>More training is not always better</h2>
+    <p>Harbor &amp; Pine trained its review classifier for 30 epochs. Here are the curves.</p>
+    <div class="lab">
+      <div>
+        <div class="legend"><span><i class="sw"></i>Training loss</span><span><i class="sw v"></i>Validation loss</span></div>
+        <svg class="plot" viewBox="0 0 300 170" data-curve="stop" data-ticks="1" role="img" aria-label="Training loss falls for 30 epochs. Validation loss is lowest near epoch 12, then rises."></svg>
+      </div>
+      <div>
+        <div class="q" data-quiz>
+          <p><b>Which version of the model should they deploy?</b></p>
+          <div class="opts">
+            <button class="opt">Epoch 30, where training loss is lowest</button>
+            <button class="opt" data-right>Around epoch 12, where validation loss is lowest</button>
+            <button class="opt">Epoch 3, before anything can go wrong</button>
+          </div>
+          <p class="explain">Validation loss is the best estimate of how the model will do on new reviews. After epoch 12 it gets worse while training loss keeps improving, which is memorizing.</p>
+        </div>
+        <div class="warn"><b>Early stopping</b> automates this. You tell the training run to watch validation loss, stop when it hasn't improved for a few epochs, and keep the best version.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 21 Playground lab 2 -->
+<section class="slide" data-title="Lab: break it, then fix it">
+  <div class="inner wide">
+    <div class="kicker">Tune and diagnose</div>
+    <h2>Break a network three ways, then fix it</h2>
+    <p>Each setup below is misconfigured on purpose. Name the problem from what you see, change <b>one</b> setting to fix it, and be ready to explain why it worked.</p>
+    <div class="steps">
+      <label><input type="checkbox"><span><b>Setup A.</b> The loss barely moves and the boundary stays straight. What is missing?</span></label>
+      <label><input type="checkbox"><span><b>Setup B.</b> The loss jumps around or blows up. Which dial is set wrong?</span></label>
+      <label><input type="checkbox"><span><b>Setup C.</b> Training loss is near zero and test loss is much higher. Tick "Show test data," then try the Regularization menu or shrink the network.</span></label>
+    </div>
+    <div class="pgbar">
+      <span class="lbl">Load a setup:</span>
+      <button class="btn ghost" type="button" data-pg="pg2" data-preset="linear">Setup A</button>
+      <button class="btn ghost" type="button" data-pg="pg2" data-preset="lr3">Setup B</button>
+      <button class="btn ghost" type="button" data-pg="pg2" data-preset="overfit">Setup C</button>
+      <a class="btn" id="pg2Link" href="https://playground.tensorflow.org/" target="_blank" rel="noopener">Open in a new tab</a>
+    </div>
+    <iframe class="pg" id="pg2" title="TensorFlow Playground" data-preset="linear" loading="lazy"></iframe>
+  </div>
+</section>
+
+<!-- 22 Compute and cost -->
+<section class="slide" data-title="Compute and cost">
+  <div class="inner">
+    <div class="kicker">Decide</div>
+    <h2>Training is the expensive part</h2>
+    <p>Forward and backward propagation are mostly huge numbers of simple multiplications. That work suits a particular kind of chip, and it is why deep learning has a hardware bill.</p>
+    <div class="cards">
+      <div class="card"><h3>CPU</h3><p class="cardtxt">A few powerful cores that handle varied tasks one after another. Fine for small models and for trying things out.</p></div>
+      <div class="card"><h3>GPU</h3><p class="cardtxt">Thousands of simpler cores doing the same arithmetic in parallel. Training that takes days on a CPU can take hours.</p></div>
+      <div class="card"><h3>What it means for you</h3><p class="cardtxt">Google Colab gives you a free GPU for this course. A company pays by the hour, and large models need many GPUs for weeks.</p></div>
+    </div>
+    <div class="flow3">
+      <div><h3>Training</h3><p>Thousands of loops of predict, measure, blame, update. Paid once, and paid again every time you retrain.</p></div>
+      <div><h3>Using the model</h3><p>Forward propagation only. Far cheaper per request, but paid on every request, forever.</p></div>
+      <div><h3>The shortcut</h3><p>Start from a model someone else already trained and adapt it. This is transfer learning, and it's where the course goes next.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 23 Decide -->
+<section class="slide" data-title="Your call">
+  <div class="inner">
+    <div class="kicker">Decide</div>
+    <h2>Should Harbor &amp; Pine train its own review classifier from scratch?</h2>
+    <p>The head of customer experience wants every review tagged positive, neutral, or negative. The company has 40,000 labeled reviews, two analysts, and no GPUs. A vendor says, "Serious companies build their own models." Which argument is strongest?</p>
+    <div class="q" data-quiz>
+      <div class="opts">
+        <button class="opt">Build from scratch, because owning the model is a competitive advantage.</button>
+        <button class="opt" data-right>Start with a pretrained language model and adapt it using the 40,000 labeled reviews, then compare its validation results with a simple baseline before spending more.</button>
+        <button class="opt">Build the largest network the budget allows, because more parameters means better accuracy.</button>
+        <button class="opt">Wait until the company has millions of reviews.</button>
+      </div>
+      <p class="explain">Sentiment is a common task, so someone has already paid the training bill. Adapting a pretrained model needs far less data and compute, and the baseline comparison tells you whether the gain is worth it. A bigger network on 40,000 reviews mostly memorizes.</p>
+    </div>
+    <p class="lede">Discuss: what would have to be true about Harbor &amp; Pine's reviews for training from scratch to make sense?</p>
+  </div>
+</section>
+
+<!-- 24 Build -->
+<section class="slide" data-title="Build it in Colab">
+  <div class="inner">
+    <div class="kicker">Build</div>
+    <h2>Now build the same thing in code</h2>
+    <p>Tonight's notebook trains a small network in Keras. Every setting you'll type is one you already changed by hand in the Playground.</p>
+    <div class="flow3">
+      <div><span class="tag">1. Predict</span><p>Before you run a cell, write one line saying what you expect it to do.</p></div>
+      <div><span class="tag">2. Run</span><p>Run the cell. Read the output and the learning curves.</p></div>
+      <div><span class="tag">3. Explain</span><p>If the result surprised you, write why. That note is what gets graded, not whether the first try worked.</p></div>
+    </div>
+    <div class="steps" style="margin-top:1em">
+      <label><input type="checkbox"><span>Open the notebook and choose <b>Runtime &gt; Change runtime type &gt; GPU</b>.</span></label>
+      <label><input type="checkbox"><span>Train the starter network and plot training and validation loss.</span></label>
+      <label><input type="checkbox"><span>Change <b>one</b> thing: the activation, the optimizer, the learning rate, or the number of neurons. Predict the effect first.</span></label>
+      <label><input type="checkbox"><span>Add dropout and early stopping. Compare the curves with your first run.</span></label>
+      <label><input type="checkbox"><span>Submit the notebook in Canvas before you leave.</span></label>
+    </div>
+    <div class="actions"><a class="btn" id="colabBtn" href="#" target="_blank" rel="noopener">Open in Colab</a><span class="tbd" id="colabTbd">Notebook link to be added</span></div>
+    <div class="warn"><b>AI use:</b> you may use AI tools to help write code in this course. You are responsible for every line you submit, and you should expect to explain any modeling choice out loud.</div>
+  </div>
+</section>
+
+<!-- 25 Defend -->
+<section class="slide" data-title="Defend your model">
+  <div class="inner">
+    <div class="kicker">Build</div>
+    <h2>Defend your model to someone who doesn't code</h2>
+    <p>Pair up. One of you is the analyst and the other is the head of customer experience. Swap after three minutes.</p>
+    <div class="prompts">
+      <div><span class="tag">WHAT</span><p>What did you change in the network, and what happened to the validation loss?</p></div>
+      <div><span class="tag">WHY</span><p>Why did that change have that effect? Use tonight's vocabulary.</p></div>
+      <div><span class="tag">SO WHAT</span><p>Would you put this model in front of customers? What would you want to check first?</p></div>
+    </div>
+    <p class="note">If you used an AI tool for any of the code, this is the test of whether you understand what it wrote.</p>
+  </div>
+</section>
+
+<!-- 26 Wrap-up -->
+<section class="slide" data-title="Wrap-up">
+  <div class="inner">
+    <div class="kicker">Wrap-up</div>
+    <h2>What to take with you</h2>
+    <div class="cards">
+      <div class="card"><h3>A network is layers of simple units</h3><p class="cardtxt">Each neuron is a weighted sum and an activation. The power comes from stacking them.</p></div>
+      <div class="card"><h3>Learning is a loop</h3><p class="cardtxt">Predict, measure the loss, pass blame backward, update the weights. Repeat.</p></div>
+      <div class="card"><h3>Your job is judgment</h3><p class="cardtxt">Read the curves, name the problem, choose the fix, and decide whether training your own model is worth the cost.</p></div>
+    </div>
+    <h3 style="margin-top:1.4em">Before next session</h3>
+    <div class="steps">
+      <label><input type="checkbox"><span>Make sure tonight's notebook is submitted in Canvas.</span></label>
+      <label><input type="checkbox"><span>Complete <span class="tbd">take-home application, name and due date to be added</span>.</span></label>
+      <label><input type="checkbox"><span>Complete <span class="tbd">pre-class reading or video to be added</span>.</span></label>
+    </div>
+    <div class="warn"><b>Coming up: computer vision.</b> A photo is a grid of numbers. Next session we give the network a way to see edges, textures, and shapes, and then we borrow a model that has already looked at millions of images.</div>
+  </div>
+</section>
+
+</main>
+
+<footer class="nav">
+  <button class="navbtn" id="prev" type="button">Back</button>
+  <div class="dots" id="dots" role="tablist" aria-label="Slides"></div>
+  <span class="count" id="count"></span>
+  <button class="navbtn" id="next" type="button">Next</button>
+</footer>
+
+<script>
+(function(){
+  // ====== SETTINGS YOU CAN EDIT ======
+  // Paste the Colab link for tonight's notebook between the quotes.
+  const COLAB_URL='';
+  // ===================================
+
+  const $=id=>document.getElementById(id);
+  const slides=[...document.querySelectorAll('.slide')];
+  const dots=$('dots');
+  let cur=0;
+
+  // ---- TensorFlow Playground embeds ----
+  const PG='https://playground.tensorflow.org/';
+  const pgBase={activation:'tanh',batchSize:10,dataset:'circle',regDataset:'reg-plane',learningRate:0.03,regularizationRate:0,noise:0,networkShape:'4,2',seed:'0.5',showTestData:false,discretize:false,percTrainData:50,x:true,y:true,xTimesY:false,xSquared:false,ySquared:false,cosX:false,sinX:false,cosY:false,sinY:false,collectStats:false,problem:'classification',initZero:false,hideText:true};
+  const pgPresets={
+    circle0:{networkShape:''},
+    circle1:{networkShape:'4'},
+    spiral:{dataset:'spiral',networkShape:'4,2'},
+    linear:{activation:'linear',networkShape:'4,4'},
+    lr3:{activation:'relu',learningRate:3,networkShape:'4,2'},
+    overfit:{activation:'relu',noise:50,percTrainData:10,networkShape:'8,8,8',dataset:'xor'}
+  };
+  let pgN=0;
+  function pgUrl(name){
+    const o=Object.assign({},pgBase,pgPresets[name]||{});
+    return PG+'?v='+(++pgN)+'#'+Object.keys(o).map(k=>k+'='+o[k]).join('&');
+  }
+  function pgLoad(frame,name){
+    const u=pgUrl(name);frame.src=u;frame.dataset.loaded='1';
+    const link=$(frame.id+'Link');if(link)link.href=u;
+  }
+  document.querySelectorAll('[data-pg]').forEach(b=>b.onclick=()=>pgLoad($(b.dataset.pg),b.dataset.preset));
+
+  // ---- navigation ----
+  slides.forEach((s,i)=>{
+    const d=document.createElement('button');
+    d.className='dot';d.type='button';d.setAttribute('aria-label',(i+1)+': '+s.dataset.title);d.title=s.dataset.title;
+    d.onclick=()=>go(i);dots.appendChild(d);
+  });
+  function go(i){
+    cur=Math.max(0,Math.min(slides.length-1,i));
+    slides.forEach((s,j)=>s.classList.toggle('active',j===cur));
+    [...dots.children].forEach((d,j)=>d.setAttribute('aria-current',j===cur?'true':'false'));
+    $('prev').disabled=cur===0;
+    $('next').disabled=cur===slides.length-1;
+    $('count').textContent=(cur+1)+' / '+slides.length;
+    slides[cur].scrollTop=0;
+    slides[cur].querySelectorAll('iframe.pg').forEach(f=>{if(!f.dataset.loaded)pgLoad(f,f.dataset.preset)});
+    try{history.replaceState(null,'','#'+(cur+1))}catch(e){}
+  }
+  $('prev').onclick=()=>go(cur-1);
+  $('next').onclick=()=>go(cur+1);
+  document.addEventListener('keydown',e=>{
+    if(e.target.matches('textarea,input,select'))return;
+    if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(cur+1)}
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}
+    else if(e.key==='f'||e.key==='F'){toggleFs()}
+  });
+  let tx=null;
+  $('deck').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+  $('deck').addEventListener('touchend',e=>{
+    if(tx===null||e.target.closest('.item,.bin,.pool,input,svg'))return;
+    const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>70)go(cur+(dx<0?1:-1));tx=null;
+  });
+  function toggleFs(){
+    try{if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen();}catch(e){}
+  }
+  $('fsBtn').onclick=toggleFs;
+
+  // ---- quizzes ----
+  document.querySelectorAll('[data-quiz]').forEach(q=>{
+    q.querySelectorAll('.opt').forEach(o=>o.onclick=()=>{
+      if(o.hasAttribute('data-right')){o.classList.add('right');q.querySelector('.explain').classList.add('on')}
+      else o.classList.add('wrong');
+    });
+  });
+
+  // ---- tabs ----
+  const tabData={
+    hier:[
+      {'Early layers':'Edges, corners, and patches of color.','Middle layers':'Parts: an eye, a nose, the curve of a mouth.','Late layers':'Combinations of parts arranged the way a face is arranged.','Output':'"Face" or "not a face."'},
+      {'Early layers':'Individual words and word pieces: "late," "cracked," "refund."','Middle layers':'Phrases and their tone: "arrived late," "not what I ordered."','Late layers':'The overall complaint: a delivery problem and a damaged product.','Output':'"Negative," with a probability.'}
+    ],
+    opt:[
+      {'How it works':'Stochastic gradient descent. Step downhill using the gradient from the current batch, with one fixed learning rate.','Good for':'Understanding the idea. It is what you ran on the last slide.','Watch out':'Slow, and very sensitive to the learning rate you pick.'},
+      {'How it works':'Keeps some of the previous step’s direction, like a ball rolling downhill that builds speed.','Good for':'Getting through flat stretches and small bumps faster.','Watch out':'Can perform very well, but usually needs more learning-rate tuning.'},
+      {'How it works':'Gives each weight its own step size, smaller for weights whose gradients have been large.','Good for':'Problems where some weights need big corrections and others need tiny ones.','Watch out':'A safe choice. You will also see it used with recurrent networks.'},
+      {'How it works':'Combines momentum with per-weight step sizes.','Good for':'Almost everything. It is the default in most tutorials and most production code.','Watch out':'Defaults usually work. If training is unstable, lower the learning rate first.'}
+    ]
+  };
+  document.querySelectorAll('[data-tabs]').forEach(tl=>{
+    const key=tl.dataset.tabs,panel=$(key+'Panel'),btns=tl.querySelectorAll('button');
+    function show(i){
+      panel.innerHTML='<dl>'+Object.entries(tabData[key][i]).map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join('')+'</dl>';
+      btns.forEach(b=>b.setAttribute('aria-selected',+b.dataset.t===i?'true':'false'));
+    }
+    btns.forEach(b=>b.onclick=()=>show(+b.dataset.t));
+    show(0);
+  });
+
+  // ---- activation helpers ----
+  const acts={
+    sigmoid:z=>1/(1+Math.exp(-z)),
+    relu:z=>Math.max(0,z),
+    tanh:z=>Math.tanh(z),
+    linear:z=>z
+  };
+
+  // ---- neuron ----
+  const custs=[
+    {name:'At-risk customer',desc:'Many support tickets, long gap since last order',x:[1,1],goal:'hi'},
+    {name:'Loyal customer',desc:'No tickets, ordered this week',x:[0,0],goal:'lo'},
+    {name:'Frustrated but active',desc:'Many tickets, ordered this week',x:[1,0],goal:null}
+  ];
+  $('nCusts').innerHTML=custs.map((c,i)=>'<div class="cust" id="nc'+i+'"><div><b>'+c.name+'</b><small>'+c.desc+' &middot; inputs ('+c.x.join(', ')+')</small></div><div class="val" id="ncv'+i+'"></div><div class="bar"><i id="ncb'+i+'"></i></div></div>').join('');
+  function neuron(){
+    const w1=+$('nW1').value,w2=+$('nW2').value,b=+$('nB').value,a=$('nAct').value;
+    $('nW1v').textContent=w1;$('nW2v').textContent=w2;$('nBv').textContent=b;
+    $('nFormula').textContent='output = '+a+'( '+w1+' × tickets + '+w2+' × days + '+b+' )';
+    return custs.map((c,i)=>{
+      const out=acts[a](w1*c.x[0]+w2*c.x[1]+b);
+      $('ncv'+i).textContent=out.toFixed(2);
+      $('ncb'+i).style.width=Math.max(0,Math.min(1,out))*100+'%';
+      $('nc'+i).classList.remove('ok','no');
+      return out;
+    });
+  }
+  ['nW1','nW2','nB','nAct'].forEach(id=>$(id).addEventListener('input',()=>{neuron();$('nFb').textContent=''}));
+  $('nCheck').onclick=()=>{
+    const o=neuron(),fb=$('nFb');
+    if($('nAct').value!=='sigmoid'){fb.textContent='Switch the activation to Sigmoid for this target, so the output stays between 0 and 1.';return}
+    const a=o[0]>0.9,b=o[1]<0.1;
+    $('nc0').classList.add(a?'ok':'no');$('nc1').classList.add(b?'ok':'no');
+    fb.textContent=a&&b?'Both targets met. Now look at the third customer: did your neuron make a sensible call there?':
+      (!a&&!b?'Neither target is met yet. Start with the bias: it sets the score when both inputs are 0.':
+      (!b?'The loyal customer is scoring too high. With inputs of 0, only the bias matters.':'The at-risk customer is scoring too low. Raise the weights so high inputs push the score up.'));
+  };
+  neuron();
+
+  // ---- forward propagation stepper ----
+  const fpItems=[...$('fp').children];let fpI=0;
+  function fpShow(){fpItems.forEach((li,i)=>li.classList.toggle('on',i<fpI));$('fpNext').disabled=fpI>=fpItems.length}
+  $('fpNext').onclick=()=>{fpI=Math.min(fpItems.length,fpI+1);fpShow()};
+  $('fpReset').onclick=()=>{fpI=0;fpShow()};
+  fpI=1;fpShow();
+
+  // ---- loss slider ----
+  function lossUpd(){
+    const p=+$('lossP').value,l=-Math.log(p);
+    $('lossPv').textContent=p.toFixed(2);$('lossOut').textContent=l.toFixed(2);
+    $('lossMsg').textContent=p<0.1?'Confidently wrong. The loss is very large.':p<0.5?'The network favors a wrong answer. The untrained network on the left sits at 0.20.':p<0.9?'Leaning the right way, with room to improve.':'Confident and correct. The loss is close to zero.';
+  }
+  $('lossP').addEventListener('input',lossUpd);lossUpd();
+
+  // ---- gradient descent ----
+  const gd={w0:-0.5,w:-0.5,n:0,lr:0.3,trail:[]};
+  const gW=600,gH=320,gp={l:50,r:20,t:20,b:40};
+  const L=w=>(w-3)*(w-3);
+  const gx=w=>gp.l+(w+1)/8*(gW-gp.l-gp.r);
+  const gy=l=>gH-gp.b-Math.min(l,16)/16*(gH-gp.t-gp.b);
+  function gdDraw(){
+    let d='';for(let i=0;i<=80;i++){const w=-1+i*0.1;d+=(i?'L':'M')+gx(w).toFixed(1)+' '+gy(L(w)).toFixed(1)+' '}
+    const off=gd.w<-1||gd.w>7||L(gd.w)>16;
+    let s='<line x1="'+gp.l+'" y1="'+(gH-gp.b)+'" x2="'+(gW-gp.r)+'" y2="'+(gH-gp.b)+'" stroke="var(--muted)"/>'+
+      '<line x1="'+gp.l+'" y1="'+gp.t+'" x2="'+gp.l+'" y2="'+(gH-gp.b)+'" stroke="var(--muted)"/>'+
+      '<text x="'+(gW/2)+'" y="'+(gH-10)+'" text-anchor="middle">value of the weight</text>'+
+      '<text x="16" y="'+(gH/2)+'" text-anchor="middle" transform="rotate(-90 16 '+(gH/2)+')">loss</text>'+
+      '<text x="'+gx(3)+'" y="'+(gH-gp.b+16)+'" text-anchor="middle">lowest loss</text>'+
+      '<path d="'+d+'" fill="none" stroke="var(--teal)" stroke-width="3"/>';
+    gd.trail.forEach(w=>{if(w>=-1&&w<=7&&L(w)<=16)s+='<circle cx="'+gx(w)+'" cy="'+gy(L(w))+'" r="4" fill="var(--gold)"/>'});
+    if(!off)s+='<circle cx="'+gx(gd.w)+'" cy="'+gy(L(gd.w))+'" r="10" fill="var(--maroon-ink)" stroke="var(--surface)" stroke-width="2"/>';
+    else s+='<text x="'+(gW/2)+'" y="'+(gp.t+24)+'" text-anchor="middle" style="font-weight:700;fill:var(--bad);font-size:16px">The weight has left the chart</text>';
+    $('gdPlot').innerHTML=s;
+    $('gdN').textContent=gd.n;
+    const l=L(gd.w);$('gdL').textContent=l>9999?'huge':l.toFixed(l<0.01?4:2);
+    const fb=$('gdFb');
+    if(gd.n===0)fb.textContent='';
+    else if(off||l>16)fb.textContent='Diverging. Each step overshoots by more than the last, so the loss grows.';
+    else if(l<0.01)fb.textContent='At the bottom after '+gd.n+' steps.';
+    else if(gd.lr<0.05&&gd.n>=10)fb.textContent='Moving the right way, but slowly. In a real project this means a larger compute bill.';
+    else if(gd.lr>0.9)fb.textContent='Bouncing from one side of the valley to the other.';
+    else fb.textContent='Heading downhill.';
+  }
+  function gdStep(){if(Math.abs(gd.w)>1e6)return;gd.trail.push(gd.w);gd.w=gd.w-gd.lr*2*(gd.w-3);gd.n++}
+  function gdReset(){gd.w=gd.w0;gd.n=0;gd.trail=[];gdDraw()}
+  $('gdStep').onclick=()=>{gdStep();gdDraw()};
+  $('gdRun').onclick=()=>{for(let i=0;i<10;i++)gdStep();gdDraw()};
+  $('gdReset').onclick=gdReset;
+  document.querySelectorAll('#gdLr button').forEach(b=>b.onclick=()=>{
+    gd.lr=+b.dataset.lr;document.querySelectorAll('#gdLr button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));gdReset();
+  });
+  gdDraw();
+
+  // ---- activation plot ----
+  const actInfo={
+    relu:'<b>ReLU:</b> outputs 0 for negative input and passes positive input through unchanged. Cheap to compute and trains well in deep networks. The default for hidden layers.',
+    tanh:'<b>Tanh:</b> squeezes any input into the range from −1 to 1. Common in older recurrent networks, which you’ll meet in Session 4.',
+    sigmoid:'<b>Sigmoid:</b> squeezes any input into the range from 0 to 1, so it reads as a probability. Good on the output of a yes/no model. Avoid it in hidden layers, where its flat ends slow learning.',
+    linear:'<b>Linear:</b> no bend at all. A network built only from these can draw nothing but straight boundaries, however deep it is.'
+  };
+  function actDraw(a){
+    const W=400,H=260,p=30,X=z=>p+(z+4)/8*(W-2*p),Y=v=>H-p-(v+1.5)/5.5*(H-2*p);
+    let d='';for(let i=0;i<=160;i++){const z=-4+i*0.05,v=Math.max(-1.5,Math.min(4,acts[a](z)));d+=(i?'L':'M')+X(z).toFixed(1)+' '+Y(v).toFixed(1)+' '}
+    $('actPlot').innerHTML='<line x1="'+p+'" y1="'+Y(0)+'" x2="'+(W-p)+'" y2="'+Y(0)+'" stroke="var(--muted)"/>'+
+      '<line x1="'+X(0)+'" y1="'+p+'" x2="'+X(0)+'" y2="'+(H-p)+'" stroke="var(--muted)"/>'+
+      '<line x1="'+p+'" y1="'+Y(1)+'" x2="'+(W-p)+'" y2="'+Y(1)+'" stroke="var(--line)" stroke-dasharray="4 4"/>'+
+      '<text x="'+(X(0)+6)+'" y="'+(Y(1)-4)+'">1</text><text x="'+(X(0)+6)+'" y="'+(Y(0)+14)+'">0</text>'+
+      '<text x="'+(W-p)+'" y="'+(Y(0)+14)+'" text-anchor="end">input</text><text x="'+(X(0)+6)+'" y="'+(p+4)+'">output</text>'+
+      '<path d="'+d+'" fill="none" stroke="var(--maroon-ink)" stroke-width="4"/>';
+    $('actDetail').innerHTML=actInfo[a];
+  }
+  document.querySelectorAll('#actPick button').forEach(b=>b.onclick=()=>{
+    document.querySelectorAll('#actPick button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));actDraw(b.dataset.act);
+  });
+  actDraw('relu');
+
+  // ---- learning curves ----
+  const N=30,ep=[...Array(N).keys()];
+  const curveData={
+    healthy:{t:ep.map(e=>0.25+1.6*Math.exp(-e/5)),v:ep.map(e=>0.36+1.6*Math.exp(-e/5.5))},
+    over:{t:ep.map(e=>0.05+1.8*Math.exp(-e/5)),v:ep.map(e=>0.55+1.3*Math.exp(-e/3.5)+0.0016*e*e)},
+    under:{t:ep.map(e=>1.55+0.3*Math.exp(-e/4)),v:ep.map(e=>1.68+0.28*Math.exp(-e/4))},
+    stop:{t:ep.map(e=>0.06+1.8*Math.exp(-e/6)),v:ep.map(e=>0.5+1.4*Math.exp(-e/4)+0.0016*Math.pow(Math.max(0,e-4),2))}
+  };
+  document.querySelectorAll('svg[data-curve]').forEach(svg=>{
+    const c=curveData[svg.dataset.curve],W=300,H=170,pl=26,pb=24,pt=10,pr=10;
+    const X=e=>pl+e/(N-1)*(W-pl-pr),Y=v=>H-pb-Math.min(v,2)/2*(H-pb-pt);
+    const line=a=>a.map((v,e)=>(e?'L':'M')+X(e).toFixed(1)+' '+Y(v).toFixed(1)).join(' ');
+    let s='<line x1="'+pl+'" y1="'+(H-pb)+'" x2="'+(W-pr)+'" y2="'+(H-pb)+'" stroke="var(--muted)"/><line x1="'+pl+'" y1="'+pt+'" x2="'+pl+'" y2="'+(H-pb)+'" stroke="var(--muted)"/>'+
+      '<text x="'+(W-pr)+'" y="'+(H-6)+'" text-anchor="end">epochs</text><text x="12" y="'+(pt+10)+'" text-anchor="middle">loss</text>';
+    if(svg.dataset.ticks){[0,11,29].forEach(e=>{s+='<text x="'+X(e)+'" y="'+(H-6)+'" text-anchor="middle">'+(e+1)+'</text>'});s+='<line x1="'+X(11)+'" y1="'+pt+'" x2="'+X(11)+'" y2="'+(H-pb)+'" stroke="var(--gold)" stroke-dasharray="3 3"/>'}
+    s+='<path d="'+line(c.t)+'" fill="none" stroke="var(--teal)" stroke-width="3"/><path d="'+line(c.v)+'" fill="none" stroke="var(--maroon-ink)" stroke-width="3" stroke-dasharray="7 5"/>';
+    svg.innerHTML=s;
+  });
+  document.querySelectorAll('.cv').forEach(d=>d.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{
+    d.querySelectorAll('[data-pick]').forEach(x=>x.classList.toggle('picked',x===b));
+    const ok=b.dataset.pick===d.dataset.ans;d.classList.toggle('ok',ok);d.classList.toggle('no',!ok);
+  }));
+
+  // ---- sort ----
+  const pool=$('pool'),bins=$('bins'),fb=$('sortFb');
+  const original=[...pool.children],total=original.length;
+  let sel=null;
+  function select(it){
+    if(sel)sel.setAttribute('aria-pressed','false');
+    sel=(sel===it)?null:it;
+    if(sel)sel.setAttribute('aria-pressed','true');
+  }
+  function place(it,bin){it.classList.remove('right','wrong');bin.appendChild(it);it.setAttribute('aria-pressed','false');sel=null;fb.textContent=''}
+  pool.addEventListener('click',e=>{const it=e.target.closest('.item');if(it)select(it)});
+  bins.addEventListener('click',e=>{
+    const it=e.target.closest('.item');
+    if(it){select(it);return}
+    const bin=e.target.closest('.bin');if(bin&&sel)place(sel,bin);
+  });
+  bins.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('bin')&&sel){e.preventDefault();place(sel,e.target)}});
+  document.querySelectorAll('.item').forEach(it=>it.addEventListener('dragstart',e=>{e.dataTransfer.setData('text/plain','x');sel=it}));
+  bins.querySelectorAll('.bin').forEach(b=>{
+    b.addEventListener('dragover',e=>{e.preventDefault();b.classList.add('drop')});
+    b.addEventListener('dragleave',()=>b.classList.remove('drop'));
+    b.addEventListener('drop',e=>{e.preventDefault();b.classList.remove('drop');if(sel)place(sel,b)});
+  });
+  pool.addEventListener('dragover',e=>e.preventDefault());
+  pool.addEventListener('drop',e=>{e.preventDefault();if(sel)place(sel,pool)});
+  $('sortCheck').onclick=()=>{
+    let right=0;
+    bins.querySelectorAll('.item').forEach(it=>{const ok=it.dataset.ans===it.parentElement.dataset.bin;it.classList.toggle('right',ok);it.classList.toggle('wrong',!ok);if(ok)right++});
+    const left=pool.querySelectorAll('.item').length;
+    fb.textContent=right+' of '+total+' correct'+(left?' ('+left+' still to sort)':'')+(right===total?'. Nice work.':'. Orange items are in the wrong place. Move them and check again.');
+  };
+  $('sortReset').onclick=()=>{original.forEach(it=>{it.classList.remove('right','wrong');it.setAttribute('aria-pressed','false');pool.appendChild(it)});sel=null;fb.textContent=''};
+
+  // ---- Colab link ----
+  if(COLAB_URL){$('colabBtn').href=COLAB_URL;$('colabTbd').remove()}
+  else{$('colabBtn').addEventListener('click',e=>e.preventDefault());$('colabBtn').style.opacity='.45'}
+
+  const start=parseInt(location.hash.slice(1),10);
+  go(isNaN(start)?0:start-1);
+})();
+</script>
+</body>
+</html>
