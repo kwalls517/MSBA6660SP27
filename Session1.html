@@ -494,9 +494,9 @@ svg.plot .gr{stroke:var(--line);stroke-width:1}
       <div class="box">
         <h3>How to reach me</h3>
         <table class="dtab ctab">
-          <tr><th scope="row">Email</th><td><span class="tbd">to be added</span></td></tr>
-          <tr><th scope="row">Office</th><td><span class="tbd">to be added</span></td></tr>
-          <tr><th scope="row">Office hours</th><td><span class="tbd">to be added</span></td></tr>
+          <tr><th scope="row">Email</th><td>kwalls4@elon.edu</td></tr>
+          <tr><th scope="row">Office</th><td>Koury Business Center (KoBC) 346-G</td></tr>
+          <tr><th scope="row">Student hours</th><td><span class="tbd">days and times to be added</span></td></tr>
           <tr><th scope="row">Course site</th><td>Canvas</td></tr>
         </table>
         <p class="note">If my office hours don't fit your schedule, email me and we'll find a time.</p>
@@ -579,12 +579,12 @@ svg.plot .gr{stroke:var(--line);stroke-width:1}
     <div class="kicker">Welcome</div>
     <h2>Four parts, each worth a quarter</h2>
     <div class="gbars">
-      <div class="gb"><span>Participation: in-class activities, labs, and discussion</span><div class="bar"><i style="width:100%"></i></div><b>25%</b></div>
-      <div class="gb"><span>Exercises: short weekly practice on the concepts</span><div class="bar"><i style="width:100%"></i></div><b>25%</b></div>
-      <div class="gb"><span>Applications: take-home builds on real data</span><div class="bar"><i style="width:100%"></i></div><b>25%</b></div>
+      <div class="gb"><span>Participation: showing up, joining in, and helping classmates learn</span><div class="bar"><i style="width:100%"></i></div><b>25%</b></div>
+      <div class="gb"><span>In-class exercises: hands-on activities during class</span><div class="bar"><i style="width:100%"></i></div><b>25%</b></div>
+      <div class="gb"><span>Session labs: one Colab notebook a week, due Sunday at 11:59 PM</span><div class="bar"><i style="width:100%"></i></div><b>25%</b></div>
       <div class="gb"><span>Course project: three milestones</span><div class="bar"><i style="width:100%"></i></div><b>25%</b></div>
     </div>
-    <div class="warn"><b>What gets graded is your reasoning.</b> In the labs and applications, the note explaining why a result happened counts for more than whether your first attempt worked.</div>
+    <div class="warn"><b>What gets graded is your reasoning.</b> In the labs and the project, the note explaining why a result happened counts for more than whether your first attempt worked.</div>
     <p class="note">Full details, due dates, and rubrics are in the syllabus on Canvas.</p>
   </div>
 </section>
@@ -612,7 +612,7 @@ svg.plot .gr{stroke:var(--line);stroke-width:1}
     <div class="kicker">Welcome</div>
     <h2>Three situations. What does the policy say?</h2>
     <div class="q" data-quiz>
-      <p><b>1.</b> You ask an AI tool to write the code for a take-home application. It runs. In class, I ask why you chose that model and you can't say. What happens?</p>
+      <p><b>1.</b> You ask an AI tool to write the code for a lab. It runs. In class, I ask why you chose that model and you can't say. What happens?</p>
       <div class="opts">
         <button class="opt">Nothing. The code works.</button>
         <button class="opt" data-right>You used the tool within the rules, but you have not met the requirement.</button>
@@ -652,7 +652,7 @@ svg.plot .gr{stroke:var(--line);stroke-width:1}
       <div><span class="tag">Milestone 2</span><h3>Model</h3><p>Bring unstructured data into the analysis with a deep learning model, and compare it with a simple baseline.</p></div>
       <div><span class="tag">Milestone 3</span><h3>Recommendation</h3><p>Turn the results into a decision: what should the business do, what could go wrong, and what would it cost?</p></div>
     </div>
-    <p class="note">Milestone dates and rubrics: <span class="tbd">to be added</span>. The milestones begin in Session 7.</p>
+    <p class="note">You pitch your idea and data in Session 5 (April 13). Milestone 1 is due in Session 7 (April 27), Milestone 2 in Session 8 (May 4), and Milestone 3 in Session 9 (May 11). The project guide on Canvas has the rubrics.</p>
     <div class="warn"><b>Start now:</b> for the next few weeks, keep a list of places where an organization you know has text or images it isn't using. Customer emails, support tickets, reviews, photos, call notes. One of them is your project.</div>
   </div>
 </section>
@@ -797,6 +797,27 @@ svg.plot .gr{stroke:var(--line);stroke-width:1}
     </div>
     <div id="mlDia" aria-live="polite"></div>
     <div class="warn" id="mlNote" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- AI layers -->
+<section class="slide" data-title="Where deep learning fits">
+  <div class="inner">
+    <div class="kicker">Learn</div>
+    <h2>Where this course sits: four nested ideas</h2>
+    <div style="border:3px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--surface)">
+      <h3>Artificial intelligence</h3><p class="cardtxt">Any system that does a task we'd call intelligent, including rules a person wrote by hand. Example: flag every review that contains "refund."</p>
+      <div style="border:3px solid var(--teal);border-radius:12px;padding:14px 16px;margin-top:10px">
+        <h3>Machine learning</h3><p class="cardtxt">AI that learns its rules from examples instead of being told them. Tonight's review classifier.</p>
+        <div style="border:3px solid var(--gold);border-radius:10px;padding:14px 16px;margin-top:10px">
+          <h3>Deep learning</h3><p class="cardtxt">Machine learning with many layers that builds its own features from raw text, images, and sound. Sessions 2 to 4.</p>
+          <div style="border:3px solid var(--maroon-ink);border-radius:8px;padding:14px 16px;margin-top:10px">
+            <h3>Generative AI</h3><p class="cardtxt">Deep learning models that write new text, images, or code. Sessions 5 to 8.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="note">Each ring is a special case of the one around it. Tonight we stay in the second ring on purpose: it's the baseline every deeper model has to beat.</p>
   </div>
 </section>
 
@@ -1975,9 +1996,9 @@ svg.plot .gr{stroke:var(--line);stroke-width:1}
     <h3 style="margin-top:1.4em">Before next session</h3>
     <div class="steps">
       <label><input type="checkbox"><span>Make sure tonight's notebook is submitted in Canvas.</span></label>
-      <label><input type="checkbox"><span>Complete <span class="tbd">take-home application, name and due date to be added</span>.</span></label>
-      <label><input type="checkbox"><span>Complete <span class="tbd">pre-class reading or video to be added</span>.</span></label>
-      <label><input type="checkbox"><span>Start your list of unused text and images at an organization you know.</span></label>
+      <label><input type="checkbox"><span>Complete Lab 1, due Sunday, March 21 at 11:59 PM on Canvas.</span></label>
+      <label><input type="checkbox"><span>Watch the two short 3Blue1Brown lessons on neural networks and gradient descent (links on the Readings page in Canvas).</span></label>
+      <label><input type="checkbox"><span>Fill out the background survey on Canvas (not graded).</span></label> <label><input type="checkbox"><span>Start your list of unused text and images at an organization you know.</span></label>
     </div>
     <div class="warn"><b>Coming up: how neural networks learn.</b> Next session you train a network in your browser before we define one, close the ring that no straight line could, and then build a network on these same reviews to see whether it beats tonight's baseline.</div>
   </div>
@@ -2088,7 +2109,7 @@ svg.plot .gr{stroke:var(--line);stroke-width:1}
       {'Ask ahead':'If you know you will need more time, email me at least one day before the deadline with a brief explanation. We will work out a plan together.','One free extension':'Everyone gets one "no questions asked" extension on an individual assignment. Tell me you are using it and there is no deduction.'},
       {'Encouraged':'Working through problems together. Explaining an idea to someone else is one of the best ways to learn it.','The Whiteboard Rule':'Discuss the problem on a whiteboard, notepad, or screen together. Once you understand it, step away, erase the shared work, and write your submission alone.','Not allowed':'Sharing files, copying text or code, or looking at another student’s screen while you write. Matching logic, variable names, comments, or unusual errors will be treated as an Honor Code violation.'},
       {'Allowed':'You may use AI tools to help write code in this course. You will be calling AI models from code later in the term, so pretending they don’t exist would make no sense.','Required':'You must be able to explain and defend every choice in what you submit: why this model, why this metric, what this line does.','How it shows up':'Labs ask you to predict before you run and explain afterward. Expect to defend your work out loud in class.','Transparency':'I hold myself to the same standard. My own declaration of AI use is in the syllabus.'},
-      {'What':'You may revise and resubmit one assignment during the term for an improved grade.','How':'<span class="tbd">deadline and process to be added</span>'}
+      {'What':'You may revise and resubmit one lab for an improved grade.','How':'Revisions are accepted until Session 8 (Tuesday, May 4). Re-upload your lab on Canvas, then email me, since Canvas doesn’t always notify me.'}
     ],
     fam:[
       {'How it works':'Gives every feature a weight, adds them up, and turns the total into a probability. The boundary between classes is a straight line.','Good for':'A first baseline on almost any classification problem. It trains fast, and you can read the weights to see which words push a review toward negative.','Watch out':'It cannot capture patterns that depend on combinations of features unless you build those combinations yourself.','In scikit-learn':'<code>LogisticRegression()</code>'},
