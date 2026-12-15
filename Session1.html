@@ -402,6 +402,59 @@ svg.plot .gr{stroke:var(--line);stroke-width:1}
 .remind dt{font-weight:700}
 .remind dd{margin:0}
 @media (max-width:760px){.remind dl{grid-template-columns:1fr}.remind dd{margin-bottom:4px}}
+
+/* ---- Dec 15 feedback ---- */
+.pipe{flex-wrap:nowrap}
+.pipe>div,.pipe.pick button{flex:1 1 0;min-width:0}
+@media (max-width:900px){.pipe{flex-direction:column}.pipe>div,.pipe.pick button{flex:none}.pipe i{flex:none;height:26px;transform:rotate(90deg)}}
+.defs.kinds{grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:start}
+.subhead{font-family:var(--display);font-weight:700;color:var(--teal);margin:.9em 0 0!important}
+.subdefs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:.5em}
+.subdefs .def{border-top-color:var(--gold);background:var(--bg)}
+@media (max-width:900px){.defs.kinds,.subdefs{grid-template-columns:1fr}}
+.bridge{background:var(--gold-soft);border-left:6px solid var(--gold);border-radius:0 8px 8px 0;padding:12px 18px;margin:.6em 0 1em}
+.bridge p{margin:.4em 0 0;max-width:none}
+.tpsq{font-weight:700;margin:1.2em 0 0;max-width:none}
+.tps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:.6em}
+.tps>div{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--teal);border-radius:0 0 10px 10px;padding:14px 18px}
+.tps>div:nth-child(2){border-top-color:var(--gold)}
+.tps>div:nth-child(3){border-top-color:var(--maroon)}
+.tps h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 .3em}
+.tps h3 small{font-family:var(--body);font-weight:400;font-size:.75em;color:var(--muted)}
+.tps p{margin:0}
+@media (max-width:900px){.tps{grid-template-columns:1fr}}
+.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:1em}
+.panels .pc{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--teal);border-radius:0 0 10px 10px;padding:14px 18px}
+.panels .pc:nth-child(2n){border-top-color:var(--maroon)}
+.panels .pc h3{margin:0 0 .2em}
+.panels dl{margin:0}
+.panels dt{font-family:var(--display);font-weight:700;font-size:.9em;color:var(--teal);margin-top:.6em}
+.panels dd{margin:0;overflow-wrap:anywhere}
+.panels .num{display:inline-block;background:var(--maroon);color:#fff;border-radius:50%;width:1.6em;height:1.6em;text-align:center;line-height:1.6em;font-size:.8em;margin-right:8px;vertical-align:.1em}
+svg.defart{display:block;width:100%;max-width:380px;height:auto;margin:.5em auto .3em}
+svg.defart text,.famfig svg text{font-family:var(--body);fill:var(--muted);font-size:13px}
+.famwrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:1em}
+@media (max-width:900px){.famwrap{grid-template-columns:1fr}}
+.famfig{margin:0}
+.famfig svg{width:100%;height:auto;display:block;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.famfig figcaption{font-size:.82em;color:var(--muted);margin-top:.4em}
+.famdl{margin:0}
+.famdl dt{font-family:var(--display);font-weight:700;color:var(--teal);margin-top:.7em}
+.famdl dt:first-child{margin-top:0}
+.famdl dd{margin:0;overflow-wrap:anywhere}
+.famgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin-top:1em}
+.famgrid>div{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--maroon);border-radius:0 8px 8px 0;padding:10px 14px}
+.famgrid>div.lin{border-left-color:var(--teal)}
+.famgrid b{font-family:var(--display);display:block}
+.famgrid span{color:var(--muted);font-size:.9em}
+.kfold{display:grid;gap:5px;margin:.8em 0 .2em;max-width:720px}
+.kfold .r{display:grid;grid-template-columns:4.8em 1fr;gap:10px;align-items:center;font-size:.85em}
+.kfold .bars{display:flex;gap:3px}
+.kfold .bars span{flex:1;height:24px;border-radius:4px;background:var(--teal);color:#fff;font-size:.78em;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
+.kfold .bars span.te{background:var(--maroon)}
+.eq{font-family:'Cambria Math','Times New Roman',serif;font-size:1.12em;background:var(--bg);border:1px dashed var(--muted);border-radius:6px;padding:8px 12px;margin:8px 0;overflow-x:auto}
+.eq b{font-family:var(--body)}
+#kmElbow{margin-top:12px}
 </style>
 </head>
 <body>
@@ -594,14 +647,13 @@ svg.plot .gr{stroke:var(--line);stroke-width:1}
   <div class="inner">
     <div class="kicker">Welcome</div>
     <h2>The policies you will actually use</h2>
-    <div class="tabs" role="tablist" data-tabs="pol">
-      <button role="tab" aria-selected="true" data-t="0">Late work</button>
-      <button role="tab" aria-selected="false" data-t="1">Extensions</button>
-      <button role="tab" aria-selected="false" data-t="2">Working together</button>
-      <button role="tab" aria-selected="false" data-t="3">AI tools</button>
-      <button role="tab" aria-selected="false" data-t="4">Resubmission</button>
+    <div class="panels">
+      <div class="pc"><h3>Late work</h3><dl><dt>Within 24 hours</dt><dd>10% deduction</dd><dt>24 to 48 hours</dt><dd>20% deduction</dd><dt>48 to 72 hours</dt><dd>30% deduction</dd><dt>More than 72 hours</dt><dd>40% deduction</dd><dt>The idea</dt><dd>Submit on time so you can use the feedback. When life gets in the way, late work is still worth submitting.</dd></dl></div>
+      <div class="pc"><h3>Extensions</h3><dl><dt>Ask ahead</dt><dd>If you know you will need more time, email me at least one day before the deadline with a brief explanation. We will work out a plan together.</dd><dt>One free extension</dt><dd>Everyone gets one "no questions asked" extension on an individual assignment. Tell me you are using it and there is no deduction.</dd></dl></div>
+      <div class="pc"><h3>Working together</h3><dl><dt>Encouraged</dt><dd>Working through problems together. Explaining an idea to someone else is one of the best ways to learn it.</dd><dt>The Whiteboard Rule</dt><dd>Discuss the problem on a whiteboard, notepad, or screen together. Once you understand it, step away, erase the shared work, and write your submission alone.</dd><dt>Not allowed</dt><dd>Sharing files, copying text or code, or looking at another student’s screen while you write. Matching logic, variable names, comments, or unusual errors will be treated as an Honor Code violation.</dd></dl></div>
+      <div class="pc"><h3>AI tools</h3><dl><dt>Allowed</dt><dd>You may use AI tools to help write code in this course. You will be calling AI models from code later in the term, so pretending they don’t exist would make no sense.</dd><dt>Required</dt><dd>You must be able to explain and defend every choice in what you submit: why this model, why this metric, what this line does.</dd><dt>How it shows up</dt><dd>Labs ask you to predict before you run and explain afterward. Expect to defend your work out loud in class.</dd><dt>Transparency</dt><dd>I hold myself to the same standard. My own declaration of AI use is in the syllabus.</dd></dl></div>
+      <div class="pc"><h3>Resubmission</h3><dl><dt>What</dt><dd>You may revise and resubmit one lab for an improved grade.</dd><dt>How</dt><dd>Revisions are accepted until Session 8 (Tuesday, May 4). Re-upload your lab on Canvas, then email me, since Canvas doesn’t always notify me.</dd></dl></div>
     </div>
-    <div class="panel" role="tabpanel" id="polPanel"></div>
     <p class="note">The syllabus on Canvas has the full wording, along with the university statements.</p>
   </div>
 </section>
@@ -827,13 +879,30 @@ svg.plot .gr{stroke:var(--line);stroke-width:1}
     <div class="kicker">Key terms</div>
     <h2>Key terms: kinds of learning</h2>
     <p>Read these before the next activity. Each card gives the definition, the notation, a business example, and a common mix-up.</p>
-    <div class="defs">
+    <div class="defs kinds">
       <div class="def">
         <h3>Supervised learning</h3>
         <p>Learning from examples that include the right answer.</p>
         <div class="formula">data are pairs (x, y)</div>
         <p class="ex"><b>Example:</b> Predicting loan default from past loans whose outcomes are known.</p>
         <p class="mis"><b>Common mix-up:</b> "Supervised" does not mean a person watches the training. It means the data came with labels.</p>
+        <p class="subhead">Two types of supervised learning. The target y decides which:</p>
+        <div class="subdefs">
+          <div class="def">
+            <h3>Classification</h3>
+            <p>Supervised learning where the target is a category.</p>
+            <div class="formula">y &isin; {negative, neutral, positive}. Many models first output a probability for each class.</div>
+            <p class="ex"><b>Example:</b> Fraud or not fraud. Which department should handle a support ticket.</p>
+            <p class="mis"><b>Common mix-up:</b> Classes coded as numbers (0, 1, 2) are still categories. Averaging them is meaningless.</p>
+          </div>
+          <div class="def">
+            <h3>Regression</h3>
+            <p>Supervised learning where the target is a number on a continuous scale.</p>
+            <div class="formula">y &isin; &#8477;, any real number</div>
+            <p class="ex"><b>Example:</b> Next month's spending. Days until delivery. Units sold.</p>
+            <p class="mis"><b>Common mix-up:</b> Logistic regression is a classification model, despite its name. It predicts the probability of a category.</p>
+          </div>
+        </div>
       </div>
       <div class="def">
         <h3>Unsupervised learning</h3>
@@ -841,20 +910,6 @@ svg.plot .gr{stroke:var(--line);stroke-width:1}
         <div class="formula">data are x only. There is no y.</div>
         <p class="ex"><b>Example:</b> Grouping customers by purchasing behavior before anyone has named the segments.</p>
         <p class="mis"><b>Common mix-up:</b> Unsupervised results are not automatically meaningful. The algorithm will find groups even in random data.</p>
-      </div>
-      <div class="def">
-        <h3>Classification</h3>
-        <p>Supervised learning where the target is a category.</p>
-        <div class="formula">y &isin; {negative, neutral, positive}. Many models first output a probability for each class.</div>
-        <p class="ex"><b>Example:</b> Fraud or not fraud. Which department should handle a support ticket.</p>
-        <p class="mis"><b>Common mix-up:</b> Classes coded as numbers (0, 1, 2) are still categories. Averaging them is meaningless.</p>
-      </div>
-      <div class="def">
-        <h3>Regression</h3>
-        <p>Supervised learning where the target is a number on a continuous scale.</p>
-        <div class="formula">y &isin; &#8477;, any real number</div>
-        <p class="ex"><b>Example:</b> Next month's spending. Days until delivery. Units sold.</p>
-        <p class="mis"><b>Common mix-up:</b> Logistic regression is a classification model, despite its name. It predicts the probability of a category.</p>
       </div>
     </div>
   </div>
@@ -992,6 +1047,9 @@ svg.plot .gr{stroke:var(--line);stroke-width:1}
     <div class="kicker">Key terms</div>
     <h2>Key terms: drawing boundaries</h2>
     <p>Read these before the next activity. Each card gives the definition, the notation, a business example, and a common mix-up.</p>
+    <div class="bridge"><b>Why these four come before the next slide.</b>
+      <p>Next you turn and slide a line to separate positive reviews from negative ones, then switch to data that no straight line can split. These terms are the words for what you will see. The line you move is a <b>decision boundary</b>. The first dataset is <b>linearly separable</b> and the ring is not. <b>Logistic regression</b> is the model that places that line for you in tonight's notebook. And the ring shows why we need <b>non-linear</b> models, which is where the rest of this course goes.</p>
+    </div>
     <div class="defs">
       <div class="def">
         <h3>Decision boundary</h3>
@@ -1057,16 +1115,120 @@ svg.plot .gr{stroke:var(--line);stroke-width:1}
 <section class="slide" data-title="Model families">
   <div class="inner">
     <div class="kicker">Model</div>
-    <h2>Five model families you should be able to explain to a manager</h2>
-    <div class="tabs" role="tablist" data-tabs="fam">
-      <button role="tab" aria-selected="true" data-t="0">Logistic regression</button>
-      <button role="tab" aria-selected="false" data-t="1">k-nearest neighbors</button>
-      <button role="tab" aria-selected="false" data-t="2">Trees and forests</button>
-      <button role="tab" aria-selected="false" data-t="3">Support vector machine</button>
-      <button role="tab" aria-selected="false" data-t="4">Neural network</button>
+    <h2>Six model families you should be able to explain to a manager</h2>
+    <p>Tonight's notebook tries all six on the same reviews with one line each. The next six slides take them one at a time.</p>
+    <div class="famgrid">
+      <div class="lin"><b>1. Logistic regression</b><span>Weighs every word and draws one straight line.</span></div>
+      <div class="lin"><b>2. Naive Bayes</b><span>Counts how often each word shows up in each class.</span></div>
+      <div class="nl"><b>3. k-nearest neighbors</b><span>Finds the most similar past reviews and takes a vote.</span></div>
+      <div class="nl"><b>4. Trees and forests</b><span>Asks yes-or-no questions; a forest lets many trees vote.</span></div>
+      <div class="lin"><b>5. Support vector machine</b><span>Draws the boundary with the widest gap between classes.</span></div>
+      <div class="nl"><b>6. Neural network</b><span>Layers of simple units that build their own features.</span></div>
     </div>
-    <div class="panel" role="tabpanel" id="famPanel"></div>
-    <div class="warn"><b>Linear or non-linear?</b> Logistic regression draws a straight boundary. The others can bend. A model that can bend fits more patterns, including patterns that are only noise. Hold that thought for Part 3.</div>
+    <div class="legend" style="margin-top:.8em"><span><i class="sw blk t"></i>Straight boundary (linear)</span><span><i class="sw blk m"></i>Boundary can bend (non-linear)</span></div>
+    <div class="warn"><b>Linear or non-linear?</b> Logistic regression, Naive Bayes, and a linear support vector machine draw straight boundaries. The others can bend. A model that can bend fits more patterns, including patterns that are only noise. Hold that thought for Part 3.</div>
+  </div>
+</section>
+
+<!-- Model family 1: Logistic regression -->
+<section class="slide" data-title="Model: logistic regression">
+  <div class="inner">
+    <div class="kicker">Model families &middot; 1 of 6</div>
+    <h2>Logistic regression: weigh every word, draw one straight line</h2>
+    <div class="famwrap">
+      <figure class="famfig"><svg viewBox="0 0 520 300" role="img" aria-label="Scatter plot split by one straight line, and an S-shaped curve turning a score into a probability"><rect x="30" y="20" width="260" height="240" class="ax" style="fill:none;stroke:var(--muted)"/><line x1="40" y1="240" x2="285" y2="30" style="stroke:var(--gold);stroke-width:4"/><circle cx="70" cy="60" r="7" style="fill:var(--teal)"/><circle cx="100" cy="90" r="7" style="fill:var(--teal)"/><circle cx="60" cy="120" r="7" style="fill:var(--teal)"/><circle cx="130" cy="50" r="7" style="fill:var(--teal)"/><circle cx="90" cy="150" r="7" style="fill:var(--teal)"/><circle cx="150" cy="80" r="7" style="fill:var(--teal)"/><circle cx="120" cy="120" r="7" style="fill:var(--teal)"/><circle cx="200" cy="215" r="7" style="fill:var(--maroon)"/><circle cx="240" cy="190" r="7" style="fill:var(--maroon)"/><circle cx="255" cy="230" r="7" style="fill:var(--maroon)"/><circle cx="185" cy="235" r="7" style="fill:var(--maroon)"/><circle cx="230" cy="150" r="7" style="fill:var(--maroon)"/><circle cx="270" cy="120" r="7" style="fill:var(--maroon)"/><circle cx="160" cy="225" r="7" style="fill:var(--maroon)"/><text x="42" y="38" text-anchor="start" style="fill:var(--ink);font-size:13px">Predict positive</text><text x="285" y="255" text-anchor="end" style="fill:var(--ink);font-size:13px">Predict negative</text><text x="160" y="285" text-anchor="middle">times “refund” appears</text><text x="16" y="140" text-anchor="middle" transform="rotate(-90 16 140)">times “love” appears</text><line x1="335" y1="250" x2="505" y2="250" style="stroke:var(--muted)"/><line x1="335" y1="250" x2="335" y2="40" style="stroke:var(--muted)"/><path d="M335.0 249.5L337.8 249.4L340.7 249.3L343.5 249.1L346.3 248.9L349.2 248.7L352.0 248.4L354.8 248.0L357.7 247.6L360.5 247.0L363.3 246.4L366.2 245.6L369.0 244.7L371.8 243.5L374.7 242.2L377.5 240.5L380.3 238.5L383.2 236.2L386.0 233.4L388.8 230.0L391.7 226.2L394.5 221.6L397.3 216.4L400.2 210.4L403.0 203.7L405.8 196.2L408.7 188.0L411.5 179.1L414.3 169.7L417.2 160.0L420.0 150.0L422.8 140.0L425.7 130.3L428.5 120.9L431.3 112.0L434.2 103.8L437.0 96.3L439.8 89.6L442.7 83.6L445.5 78.4L448.3 73.8L451.2 70.0L454.0 66.6L456.8 63.8L459.7 61.5L462.5 59.5L465.3 57.8L468.2 56.5L471.0 55.3L473.8 54.4L476.7 53.6L479.5 53.0L482.3 52.4L485.2 52.0L488.0 51.6L490.8 51.3L493.7 51.1L496.5 50.9L499.3 50.7L502.2 50.6L505.0 50.5" style="fill:none;stroke:var(--teal);stroke-width:3"/><line x1="335" y1="150.0" x2="505" y2="150.0" style="stroke:var(--gold);stroke-width:2;stroke-dasharray:5 4"/><text x="505" y="144.0" text-anchor="end" style="font-size:12px">0.5 cutoff</text><text x="329" y="54" text-anchor="end">1</text><text x="329" y="254" text-anchor="end">0</text><text x="420.0" y="30" text-anchor="middle" style="fill:var(--ink);font-size:13px">Then: weighted sum → probability</text><text x="420.0" y="272" text-anchor="middle">weighted sum of the words</text><text x="420.0" y="290" text-anchor="middle" style="font-size:12px">(more “love”, less “refund” →)</text></svg><figcaption>Made-up reviews described by two word counts. Teal is positive, maroon is negative.</figcaption></figure>
+      <div class="box"><dl class="famdl">
+        <dt>How it works</dt><dd>Gives every feature a weight, adds them up, and turns the total into a probability. The boundary between classes is a straight line.</dd>
+        <dt>Good for</dt><dd>A first baseline on almost any classification problem. It trains fast, and you can read the weights to see which words push a review toward negative.</dd>
+        <dt>Watch out</dt><dd>It cannot capture patterns that depend on combinations of features unless you build those combinations yourself.</dd>
+        <dt>In tonight's notebook</dt><dd><code>LogisticRegression(max_iter=1000)</code></dd>
+      </dl></div>
+    </div>
+  </div>
+</section>
+
+<!-- Model family 2: Naive Bayes -->
+<section class="slide" data-title="Model: naive bayes">
+  <div class="inner">
+    <div class="kicker">Model families &middot; 2 of 6</div>
+    <h2>Naive Bayes: how often does each word show up in each class?</h2>
+    <div class="famwrap">
+      <figure class="famfig"><svg viewBox="0 0 520 310" role="img" aria-label="Bar chart of how often four words appear in negative and positive reviews"><rect x="110" y="18" width="14" height="10" style="fill:var(--maroon)"/><text x="130" y="27" text-anchor="start">share of negative reviews with the word</text><rect x="110" y="36" width="14" height="10" style="fill:var(--teal)"/><text x="130" y="45" text-anchor="start">share of positive reviews with the word</text><text x="100" y="88" text-anchor="end" style="fill:var(--ink);font-size:14px">“refund”</text><rect x="110" y="70" width="226" height="16" style="fill:var(--maroon)"/><text x="342.28571428571433" y="83" text-anchor="start" style="font-size:12px">22%</text><rect x="110" y="88" width="21" height="16" style="fill:var(--teal)"/><text x="136.57142857142858" y="101" text-anchor="start" style="font-size:12px">2%</text><text x="100" y="136" text-anchor="end" style="fill:var(--ink);font-size:14px">“broke”</text><rect x="110" y="118" width="154" height="16" style="fill:var(--maroon)"/><text x="270.28571428571433" y="131" text-anchor="start" style="font-size:12px">15%</text><rect x="110" y="136" width="10" height="16" style="fill:var(--teal)"/><text x="126.28571428571429" y="149" text-anchor="start" style="font-size:12px">1%</text><text x="100" y="184" text-anchor="end" style="fill:var(--ink);font-size:14px">“love”</text><rect x="110" y="166" width="51" height="16" style="fill:var(--maroon)"/><text x="167.42857142857144" y="179" text-anchor="start" style="font-size:12px">5%</text><rect x="110" y="184" width="319" height="16" style="fill:var(--teal)"/><text x="434.8571428571429" y="197" text-anchor="start" style="font-size:12px">31%</text><text x="100" y="232" text-anchor="end" style="fill:var(--ink);font-size:14px">“great”</text><rect x="110" y="214" width="72" height="16" style="fill:var(--maroon)"/><text x="188.0" y="227" text-anchor="start" style="font-size:12px">7%</text><rect x="110" y="232" width="278" height="16" style="fill:var(--teal)"/><text x="393.7142857142857" y="245" text-anchor="start" style="font-size:12px">27%</text><text x="260" y="282" text-anchor="middle" style="fill:var(--ink);font-size:13px">New review: “broke after a week, I want a refund”</text><text x="260" y="300" text-anchor="middle" style="font-size:12px">Multiply the word rates for each class: negative wins by a mile.</text></svg><figcaption>Made-up word rates, for illustration.</figcaption></figure>
+      <div class="box"><dl class="famdl">
+        <dt>How it works</dt><dd>Learns, for each class, how often each word appears in reviews of that class. To label a new review, it combines the rates of the words it contains, and the class with the higher score wins. It is "naive" because it treats every word as if it had nothing to do with the others.</dd>
+        <dt>Good for</dt><dd>Text. It trains almost instantly, needs little data, and is a strong baseline for word counts.</dd>
+        <dt>Watch out</dt><dd>Words are not independent: "not" changes what "good" means. Its labels are often right, but its probabilities are overconfident.</dd>
+        <dt>In tonight's notebook</dt><dd><code>MultinomialNB()</code></dd>
+      </dl></div>
+    </div>
+  </div>
+</section>
+
+<!-- Model family 3: k-nearest neighbors -->
+<section class="slide" data-title="Model: k-nearest neighbors">
+  <div class="inner">
+    <div class="kicker">Model families &middot; 3 of 6</div>
+    <h2>k-nearest neighbors: ask the most similar past reviews</h2>
+    <div class="famwrap">
+      <figure class="famfig"><svg viewBox="0 0 520 305" role="img" aria-label="Scatter plot with a new point and a circle around its five nearest neighbors"><rect x="30" y="20" width="460" height="250" style="fill:none;stroke:var(--muted)"/><circle cx="260" cy="150" r="64" style="fill:var(--gold-soft);stroke:var(--gold);stroke-width:2;stroke-dasharray:6 4"/><line x1="260" y1="150" x2="220" y2="120" style="stroke:var(--muted);stroke-width:1.5"/><line x1="260" y1="150" x2="300" y2="130" style="stroke:var(--muted);stroke-width:1.5"/><line x1="260" y1="150" x2="240" y2="200" style="stroke:var(--muted);stroke-width:1.5"/><line x1="260" y1="150" x2="290" y2="190" style="stroke:var(--muted);stroke-width:1.5"/><line x1="260" y1="150" x2="210" y2="170" style="stroke:var(--muted);stroke-width:1.5"/><circle cx="220" cy="120" r="7" style="fill:var(--maroon)"/><circle cx="300" cy="130" r="7" style="fill:var(--maroon)"/><circle cx="240" cy="200" r="7" style="fill:var(--maroon)"/><circle cx="290" cy="190" r="7" style="fill:var(--maroon)"/><circle cx="210" cy="170" r="7" style="fill:var(--teal)"/><circle cx="100" cy="60" r="7" style="fill:var(--teal)"/><circle cx="130" cy="100" r="7" style="fill:var(--teal)"/><circle cx="80" cy="140" r="7" style="fill:var(--teal)"/><circle cx="150" cy="40" r="7" style="fill:var(--teal)"/><circle cx="120" cy="200" r="7" style="fill:var(--teal)"/><circle cx="70" cy="230" r="7" style="fill:var(--teal)"/><circle cx="380" cy="220" r="7" style="fill:var(--maroon)"/><circle cx="400" cy="160" r="7" style="fill:var(--maroon)"/><circle cx="350" cy="250" r="7" style="fill:var(--maroon)"/><circle cx="430" cy="240" r="7" style="fill:var(--maroon)"/><circle cx="370" cy="80" r="7" style="fill:var(--maroon)"/><circle cx="450" cy="110" r="7" style="fill:var(--maroon)"/><path d="M260.0 137.0L263.2 145.6L272.4 146.0L265.2 151.7L267.6 160.5L260.0 155.5L252.4 160.5L254.8 151.7L247.6 146.0L256.8 145.6z" style="fill:var(--ink)"/><text x="260" y="292" text-anchor="middle" style="fill:var(--ink);font-size:13px">New review (star). k = 5 closest: 4 negative, 1 positive → predict negative</text></svg><figcaption>Made-up points. The dashed circle holds the five closest training examples.</figcaption></figure>
+      <div class="box"><dl class="famdl">
+        <dt>How it works</dt><dd>Stores the training examples. To classify a new case, it finds the k most similar stored examples and takes a vote.</dd>
+        <dt>Good for</dt><dd>Small datasets where "similar cases have similar outcomes" is a reasonable assumption.</dd>
+        <dt>Watch out</dt><dd>Slow on large data, because every prediction searches the whole training set. Sensitive to the choice of k and to features on different scales.</dd>
+        <dt>In tonight's notebook</dt><dd><code>KNeighborsClassifier(n_neighbors=15)</code></dd>
+      </dl></div>
+    </div>
+  </div>
+</section>
+
+<!-- Model family 4: Trees and forests -->
+<section class="slide" data-title="Model: trees and forests">
+  <div class="inner">
+    <div class="kicker">Model families &middot; 4 of 6</div>
+    <h2>Trees and forests: a chain of yes-or-no questions, then a vote</h2>
+    <div class="famwrap">
+      <figure class="famfig"><svg viewBox="0 0 520 370" role="img" aria-label="A two-question decision tree and three trees in a forest voting"><defs><marker id="trA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs><rect x="170" y="20" width="180" height="40" rx="6" style="fill:var(--surface);stroke:var(--teal);stroke-width:2"/><text x="260.0" y="44.0" text-anchor="middle" style="fill:var(--ink);font-size:12px">Contains “refund”?</text><rect x="40" y="120" width="140" height="40" rx="6" style="fill:var(--bad-soft);stroke:var(--maroon);stroke-width:2"/><text x="110.0" y="144.0" text-anchor="middle" style="fill:var(--ink);font-size:12px">Negative</text><rect x="300" y="120" width="170" height="40" rx="6" style="fill:var(--surface);stroke:var(--teal);stroke-width:2"/><text x="385.0" y="144.0" text-anchor="middle" style="fill:var(--ink);font-size:12px">Contains “love”?</text><rect x="230" y="215" width="130" height="40" rx="6" style="fill:var(--good-soft);stroke:var(--good);stroke-width:2"/><text x="295.0" y="239.0" text-anchor="middle" style="fill:var(--ink);font-size:12px">Positive</text><rect x="380" y="215" width="120" height="40" rx="6" style="fill:var(--gold-soft);stroke:var(--gold);stroke-width:2"/><text x="440.0" y="239.0" text-anchor="middle" style="fill:var(--ink);font-size:12px">Neutral</text><line x1="220" y1="60" x2="125" y2="118" style="stroke:var(--muted);stroke-width:2" marker-end="url(#trA)"/><text x="155" y="90" text-anchor="end" style="fill:var(--ink)">yes</text><line x1="300" y1="60" x2="380" y2="118" style="stroke:var(--muted);stroke-width:2" marker-end="url(#trA)"/><text x="350" y="90" text-anchor="start" style="fill:var(--ink)">no</text><line x1="360" y1="160" x2="300" y2="213" style="stroke:var(--muted);stroke-width:2" marker-end="url(#trA)"/><text x="318" y="190" text-anchor="end" style="fill:var(--ink)">yes</text><line x1="410" y1="160" x2="440" y2="213" style="stroke:var(--muted);stroke-width:2" marker-end="url(#trA)"/><text x="432" y="190" text-anchor="start" style="fill:var(--ink)">no</text><line x1="20" y1="275" x2="500" y2="275" style="stroke:var(--line);stroke-width:2"/><text x="20" y="298" text-anchor="start" style="fill:var(--ink);font-size:13px">Random forest: many trees, each on a random sample, then a vote</text><path d="M60 308L74 334L46 334z" style="fill:var(--good);opacity:.85"/><rect x="57" y="334" width="6" height="9" style="fill:var(--muted)"/><text x="60" y="360" text-anchor="middle" style="font-size:12px">Positive</text><path d="M170 308L184 334L156 334z" style="fill:var(--good);opacity:.85"/><rect x="167" y="334" width="6" height="9" style="fill:var(--muted)"/><text x="170" y="360" text-anchor="middle" style="font-size:12px">Positive</text><path d="M280 308L294 334L266 334z" style="fill:var(--bad);opacity:.85"/><rect x="277" y="334" width="6" height="9" style="fill:var(--muted)"/><text x="280" y="360" text-anchor="middle" style="font-size:12px">Negative</text><line x1="340" y1="330" x2="395" y2="330" style="stroke:var(--muted);stroke-width:2" marker-end="url(#trA)"/><text x="450" y="335" text-anchor="middle" style="fill:var(--ink);font-size:14px;font-weight:700">Positive</text></svg><figcaption>A made-up tree. Real trees ask dozens of questions.</figcaption></figure>
+      <div class="box"><dl class="famdl">
+        <dt>How it works</dt><dd>A decision tree asks a sequence of yes-or-no questions about the features. A random forest trains many different trees and lets them vote.</dd>
+        <dt>Good for</dt><dd>Structured business data with a mix of numbers and categories. Forests are strong performers with little tuning.</dd>
+        <dt>Watch out</dt><dd>A single deep tree memorizes its training data. Forests fix much of that but are harder to explain to a manager.</dd>
+        <dt>In tonight's notebook</dt><dd><code>DecisionTreeClassifier(random_state=1)</code><br><code>RandomForestClassifier(n_estimators=100, random_state=1, n_jobs=-1)</code></dd>
+      </dl></div>
+    </div>
+  </div>
+</section>
+
+<!-- Model family 5: Support vector machine -->
+<section class="slide" data-title="Model: support vector machine">
+  <div class="inner">
+    <div class="kicker">Model families &middot; 5 of 6</div>
+    <h2>Support vector machine: leave the widest possible gap</h2>
+    <div class="famwrap">
+      <figure class="famfig"><svg viewBox="0 0 520 320" role="img" aria-label="Two groups split by a boundary with the widest possible margin"><defs><clipPath id="svmC"><rect x="30" y="20" width="460" height="250"/></clipPath></defs><rect x="30" y="20" width="460" height="250" style="fill:none;stroke:var(--muted)"/><g clip-path="url(#svmC)"><line x1="-77" y1="295" x2="563" y2="-57" style="stroke:var(--muted);stroke-width:2;stroke-dasharray:7 5"/><line x1="-43" y1="357" x2="597" y2="5" style="stroke:var(--muted);stroke-width:2;stroke-dasharray:7 5"/><line x1="-60" y1="326" x2="580" y2="-26" style="stroke:var(--gold);stroke-width:4"/></g><circle cx="120" cy="80" r="7" style="fill:var(--teal)"/><circle cx="90" cy="150" r="7" style="fill:var(--teal)"/><circle cx="160" cy="60" r="7" style="fill:var(--teal)"/><circle cx="60" cy="110" r="7" style="fill:var(--teal)"/><circle cx="140" cy="120" r="7" style="fill:var(--teal)"/><circle cx="230" cy="110" r="7" style="fill:var(--teal)"/><circle cx="380" cy="230" r="7" style="fill:var(--maroon)"/><circle cx="430" cy="180" r="7" style="fill:var(--maroon)"/><circle cx="340" cy="250" r="7" style="fill:var(--maroon)"/><circle cx="450" cy="110" r="7" style="fill:var(--maroon)"/><circle cx="280" cy="220" r="7" style="fill:var(--maroon)"/><circle cx="183" cy="152" r="7" style="fill:var(--teal)"/><circle cx="183" cy="152" r="13" style="fill:none;stroke:var(--gold);stroke-width:3"/><circle cx="317" cy="159" r="7" style="fill:var(--maroon)"/><circle cx="317" cy="159" r="13" style="fill:none;stroke:var(--gold);stroke-width:3"/><circle cx="377" cy="126" r="7" style="fill:var(--maroon)"/><circle cx="377" cy="126" r="13" style="fill:none;stroke:var(--gold);stroke-width:3"/><defs><marker id="svA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs><line x1="243" y1="119" x2="277" y2="181" style="stroke:var(--ink);stroke-width:2" marker-start="url(#svA)" marker-end="url(#svA)"/><text x="40" y="292" text-anchor="start" style="fill:var(--ink);font-size:13px">Solid line: the boundary. Dashed: the margin, as wide as possible.</text><text x="40" y="310" text-anchor="start" style="font-size:13px">Gold rings: the support vectors, the few points that set the margin.</text></svg><figcaption>Made-up points. Only the ringed points decide where the boundary goes.</figcaption></figure>
+      <div class="box"><dl class="famdl">
+        <dt>How it works</dt><dd>Finds the boundary that leaves the widest possible margin between the classes. With a kernel, that boundary can curve.</dd>
+        <dt>Good for</dt><dd>Medium-sized datasets with many features, including text represented as word counts.</dd>
+        <dt>Watch out</dt><dd>Training time grows quickly with the number of examples, and the kernel and its settings need tuning.</dd>
+        <dt>In tonight's notebook</dt><dd><code>LinearSVC()</code></dd>
+      </dl></div>
+    </div>
+  </div>
+</section>
+
+<!-- Model family 6: Neural network -->
+<section class="slide" data-title="Model: neural network">
+  <div class="inner">
+    <div class="kicker">Model families &middot; 6 of 6</div>
+    <h2>Neural network: layers that build their own features</h2>
+    <div class="famwrap">
+      <figure class="famfig"><svg viewBox="0 0 520 315" role="img" aria-label="A small neural network with four inputs, five hidden units, and three outputs"><line x1="90" y1="60" x2="260" y2="40" style="stroke:var(--line);stroke-width:1.5"/><line x1="90" y1="60" x2="260" y2="95" style="stroke:var(--line);stroke-width:1.5"/><line x1="90" y1="60" x2="260" y2="150" style="stroke:var(--line);stroke-width:1.5"/><line x1="90" y1="60" x2="260" y2="205" style="stroke:var(--line);stroke-width:1.5"/><line x1="90" y1="60" x2="260" y2="260" style="stroke:var(--line);stroke-width:1.5"/><line x1="90" y1="120" x2="260" y2="40" style="stroke:var(--line);stroke-width:1.5"/><line x1="90" y1="120" x2="260" y2="95" style="stroke:var(--line);stroke-width:1.5"/><line x1="90" y1="120" x2="260" y2="150" style="stroke:var(--line);stroke-width:1.5"/><line x1="90" y1="120" x2="260" y2="205" style="stroke:var(--line);stroke-width:1.5"/><line x1="90" y1="120" x2="260" y2="260" style="stroke:var(--line);stroke-width:1.5"/><line x1="90" y1="180" x2="260" y2="40" style="stroke:var(--line);stroke-width:1.5"/><line x1="90" y1="180" x2="260" y2="95" style="stroke:var(--line);stroke-width:1.5"/><line x1="90" y1="180" x2="260" y2="150" style="stroke:var(--line);stroke-width:1.5"/><line x1="90" y1="180" x2="260" y2="205" style="stroke:var(--line);stroke-width:1.5"/><line x1="90" y1="180" x2="260" y2="260" style="stroke:var(--line);stroke-width:1.5"/><line x1="90" y1="240" x2="260" y2="40" style="stroke:var(--line);stroke-width:1.5"/><line x1="90" y1="240" x2="260" y2="95" style="stroke:var(--line);stroke-width:1.5"/><line x1="90" y1="240" x2="260" y2="150" style="stroke:var(--line);stroke-width:1.5"/><line x1="90" y1="240" x2="260" y2="205" style="stroke:var(--line);stroke-width:1.5"/><line x1="90" y1="240" x2="260" y2="260" style="stroke:var(--line);stroke-width:1.5"/><line x1="260" y1="40" x2="420" y2="90" style="stroke:var(--line);stroke-width:1.5"/><line x1="260" y1="40" x2="420" y2="150" style="stroke:var(--line);stroke-width:1.5"/><line x1="260" y1="40" x2="420" y2="210" style="stroke:var(--line);stroke-width:1.5"/><line x1="260" y1="95" x2="420" y2="90" style="stroke:var(--line);stroke-width:1.5"/><line x1="260" y1="95" x2="420" y2="150" style="stroke:var(--line);stroke-width:1.5"/><line x1="260" y1="95" x2="420" y2="210" style="stroke:var(--line);stroke-width:1.5"/><line x1="260" y1="150" x2="420" y2="90" style="stroke:var(--line);stroke-width:1.5"/><line x1="260" y1="150" x2="420" y2="150" style="stroke:var(--line);stroke-width:1.5"/><line x1="260" y1="150" x2="420" y2="210" style="stroke:var(--line);stroke-width:1.5"/><line x1="260" y1="205" x2="420" y2="90" style="stroke:var(--line);stroke-width:1.5"/><line x1="260" y1="205" x2="420" y2="150" style="stroke:var(--line);stroke-width:1.5"/><line x1="260" y1="205" x2="420" y2="210" style="stroke:var(--line);stroke-width:1.5"/><line x1="260" y1="260" x2="420" y2="90" style="stroke:var(--line);stroke-width:1.5"/><line x1="260" y1="260" x2="420" y2="150" style="stroke:var(--line);stroke-width:1.5"/><line x1="260" y1="260" x2="420" y2="210" style="stroke:var(--line);stroke-width:1.5"/><circle cx="90" cy="60" r="14" style="fill:var(--teal-soft);stroke:var(--teal);stroke-width:2"/><text x="70" y="65" text-anchor="end" style="fill:var(--ink);font-size:13px">“love”</text><circle cx="90" cy="120" r="14" style="fill:var(--teal-soft);stroke:var(--teal);stroke-width:2"/><text x="70" y="125" text-anchor="end" style="fill:var(--ink);font-size:13px">“refund”</text><circle cx="90" cy="180" r="14" style="fill:var(--teal-soft);stroke:var(--teal);stroke-width:2"/><text x="70" y="185" text-anchor="end" style="fill:var(--ink);font-size:13px">“not”</text><circle cx="90" cy="240" r="14" style="fill:var(--teal-soft);stroke:var(--teal);stroke-width:2"/><text x="70" y="245" text-anchor="end" style="fill:var(--ink);font-size:13px">“great”</text><circle cx="260" cy="40" r="14" style="fill:var(--gold-soft);stroke:var(--gold);stroke-width:2"/><circle cx="260" cy="95" r="14" style="fill:var(--gold-soft);stroke:var(--gold);stroke-width:2"/><circle cx="260" cy="150" r="14" style="fill:var(--gold-soft);stroke:var(--gold);stroke-width:2"/><circle cx="260" cy="205" r="14" style="fill:var(--gold-soft);stroke:var(--gold);stroke-width:2"/><circle cx="260" cy="260" r="14" style="fill:var(--gold-soft);stroke:var(--gold);stroke-width:2"/><circle cx="420" cy="90" r="14" style="fill:var(--bad-soft);stroke:var(--maroon);stroke-width:2"/><text x="442" y="95" text-anchor="start" style="fill:var(--ink);font-size:13px">negative</text><circle cx="420" cy="150" r="14" style="fill:var(--bad-soft);stroke:var(--maroon);stroke-width:2"/><text x="442" y="155" text-anchor="start" style="fill:var(--ink);font-size:13px">neutral</text><circle cx="420" cy="210" r="14" style="fill:var(--bad-soft);stroke:var(--maroon);stroke-width:2"/><text x="442" y="215" text-anchor="start" style="fill:var(--ink);font-size:13px">positive</text><text x="90" y="292" text-anchor="middle" style="fill:var(--ink);font-size:13px">Inputs:</text><text x="90" y="308" text-anchor="middle" style="font-size:12px">word columns</text><text x="260" y="292" text-anchor="middle" style="fill:var(--ink);font-size:13px">Hidden layer:</text><text x="260" y="308" text-anchor="middle" style="font-size:12px">features it builds itself</text><text x="420" y="292" text-anchor="middle" style="fill:var(--ink);font-size:13px">Outputs:</text><text x="420" y="308" text-anchor="middle" style="font-size:12px">probability per class</text></svg><figcaption>A tiny network. Tonight's has 2,000 inputs and 32 hidden units.</figcaption></figure>
+      <div class="box"><dl class="famdl">
+        <dt>How it works</dt><dd>Layers of simple units, each a weighted sum passed through a non-linear function. Stacking layers lets the model build its own features.</dd>
+        <dt>Good for</dt><dd>Unstructured data: text, images, audio. This is where the other families fall behind.</dd>
+        <dt>Watch out</dt><dd>Needs more data and computing than the others, has many settings, and overfits easily. It is the subject of the rest of this course.</dd>
+        <dt>In tonight's notebook</dt><dd><code>MLPClassifier(hidden_layer_sizes=(32,), max_iter=30, early_stopping=True, random_state=1)</code><br>From Session 2 we use Keras instead.</dd>
+      </dl></div>
+    </div>
   </div>
 </section>
 
@@ -1213,7 +1375,7 @@ svg.plot .gr{stroke:var(--line);stroke-width:1}
   <div class="inner">
     <div class="kicker">Code</div>
     <h2>Steps 1 and 2 in code: prepare the reviews and split them</h2>
-    <p>Classical models need columns, so we build them: one column per common word. Tap any line.</p>
+    <p>The loading cell is given in the notebook. Then we split the reviews and build columns, one per common word. Tap any line.</p>
     <div class="codewrap">
       <div class="code" data-code="c2"></div>
       <div class="band-detail" data-codeout="c2" aria-live="polite">Tap a line of code.</div>
@@ -1227,7 +1389,7 @@ svg.plot .gr{stroke:var(--line);stroke-width:1}
   <div class="inner">
     <div class="kicker">Code</div>
     <h2>Steps 3 and 4 in code: choose a model and train it</h2>
-    <p>Three lines of modeling. Most of the work was getting the data ready. Tap any line.</p>
+    <p>Training is two lines. Most of the work was getting the data ready. Tap any line.</p>
     <div class="codewrap">
       <div class="code" data-code="c3"></div>
       <div class="band-detail" data-codeout="c3" aria-live="polite">Tap a line of code.</div>
@@ -1271,6 +1433,13 @@ svg.plot .gr{stroke:var(--line);stroke-width:1}
         <p class="ex"><b>Example:</b> Comparing several runs of k-means that use the same k.</p>
         <p class="mis"><b>Common mix-up:</b> It always falls as k grows. With one cluster per customer it reaches zero, and tells you nothing.</p>
       </div>
+      <div class="def">
+        <h3>Elbow method</h3>
+        <p>A way to choose k. Run k-means for k = 1, 2, 3, and so on, and plot the inertia for each. Look for the k where the curve stops dropping steeply and bends, like an elbow.</p>
+        <div class="formula">plot inertia(k) for k = 1 to 8. Choose the k after which one more cluster buys little.</div>
+        <p class="ex"><b>Example:</b> Inertia falls from 900 to 400 going from 2 to 3 segments, but only to 360 at 4. Three segments it is.</p>
+        <p class="mis"><b>Common mix-up:</b> The elbow is a guide, not a rule. Sometimes there is no clear bend, and the business decides: four campaigns may mean k = 4.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -1280,7 +1449,7 @@ svg.plot .gr{stroke:var(--line);stroke-width:1}
   <div class="inner wide">
     <div class="kicker">Model</div>
     <h2>Unsupervised learning: k-means finds groups nobody labeled</h2>
-    <details class="remind" open><summary>Key terms on this slide</summary><dl><dt>k-means</dt><dd>assign to nearest center, move centers, repeat</dd><dt>Centroid</dt><dd>the average of a cluster's points</dd><dt>Within-cluster distance</dt><dd>how far points sit from their own center</dd></dl></details>
+    <details class="remind" open><summary>Key terms on this slide</summary><dl><dt>k-means</dt><dd>assign to nearest center, move centers, repeat</dd><dt>Centroid</dt><dd>the average of a cluster's points</dd><dt>Within-cluster distance</dt><dd>how far points sit from their own center</dd><dt>Elbow</dt><dd>the k where the inertia curve bends</dd></dl></details>
     <p>Each dot is a customer. No labels. k-means repeats two steps until nothing changes: assign every point to its nearest center, then move each center to the middle of its points.</p>
     <div class="lab">
       <div class="box">
@@ -1300,7 +1469,10 @@ svg.plot .gr{stroke:var(--line);stroke-width:1}
           <div>Avg. distance to center<b id="kmD">&ndash;</b></div>
         </div>
         <p id="kmMsg" aria-live="polite"></p>
-        <div class="warn"><b>Try this:</b> run k = 4 several times from new random starts. Do you always get the same groups? Then try k = 6. The distance drops, but did the answer get better? Nothing tells k-means the right number of groups. You decide, and you have to justify it.</div>
+        <div class="warn"><b>Try this:</b> run k = 4 several times from new random starts. Do you always get the same groups? Then try k = 6. The distance drops, but did the answer get better? k-means cannot tell you the right number of groups. The elbow chart below is one way to choose, and you still have to justify it.</div>
+        <h3 style="margin-top:1em">Finding the elbow</h3>
+        <svg class="plot" id="kmElbow" viewBox="0 0 420 210" role="img" aria-label="Inertia for k from 1 to 8"></svg>
+        <p class="note" id="kmElbowMsg" aria-live="polite"></p>
         <p class="note">Axes: orders per year and average order value. The customers are made up for this class.</p>
       </div>
       <svg class="plot" id="kmSvg" viewBox="0 0 520 400" role="img" aria-label="k-means clustering animation"></svg>
@@ -1326,10 +1498,6 @@ svg.plot .gr{stroke:var(--line);stroke-width:1}
         <button class="opt">A lower total distance always means better segments.</button>
       </div>
       <p class="explain">There are no labels, so there is no accuracy. And distance always falls as you add clusters, as you saw with k = 6. A segmentation is good when the business can act on it differently for each group.</p>
-    </div>
-    <div class="two">
-      <div class="box"><h3>Supervised</h3><p>Labeled data. Classification or regression. You can measure how often it is right.</p></div>
-      <div class="box"><h3>Unsupervised</h3><p>Unlabeled data. Clustering and related methods. You have to argue that the structure is real and useful.</p></div>
     </div>
   </div>
 </section>
@@ -1430,9 +1598,11 @@ svg.plot .gr{stroke:var(--line);stroke-width:1}
     <h2>Make the model more flexible and watch the two errors split apart</h2>
     <details class="remind" open><summary>Key terms on this slide</summary><dl><dt>Flexibility</dt><dd>the polynomial degree d: how much the curve can bend</dd><dt>Training error</dt><dd>MSE on the teal dots</dd><dt>Test error</dt><dd>MSE on the hollow dots the model never saw</dd></dl></details>
     <p>Teal dots are training data. Hollow dots are test data the model never sees. Raise the flexibility of the curve and watch both errors.</p>
+    <div class="eq"><b>The curve:</b> &#375; = b<sub>0</sub> + b<sub>1</sub>x + b<sub>2</sub>x<sup>2</sup> + &hellip; + b<sub>d</sub>x<sup>d</sup> &nbsp; <b>Flexibility is d, the highest power.</b></div>
     <div class="lab">
       <div class="box">
         <div class="ctl"><label for="ofD">Flexibility</label><input type="range" id="ofD" min="1" max="10" step="1" value="1"><b id="ofDv"></b></div>
+        <div class="eq" id="ofEq" aria-live="polite"></div>
         <div class="stat">
           <div>Training error<b id="ofTr"></b></div>
           <div>Test error<b id="ofTe"></b></div>
@@ -1484,6 +1654,11 @@ svg.plot .gr{stroke:var(--line);stroke-width:1}
   <div class="inner">
     <div class="kicker">Key terms</div>
     <h2>Key terms: checking more than once</h2>
+    <div class="bridge"><b>You already know the first half of this.</b>
+      <p>On the workflow slide you held back 30% of our 20,000 reviews as a test set and trained on the other 14,000. That is one split, judged once. It is like grading a student on one exam that might happen to have lucky questions.</p>
+      <p>k-fold cross-validation repeats that same idea k times, inside the 14,000 training reviews only. With k = 5, each fold is 2,800 reviews. Each round trains on four folds (11,200 reviews) and checks on the fifth. Then you average the five scores. The 6,000 test reviews stay in the vault the whole time.</p>
+      <div class="kfold" aria-label="Five rounds of 5-fold cross-validation"><div class="r"><span>Round 1</span><div class="bars"><span class="te">check</span><span>train</span><span>train</span><span>train</span><span>train</span></div></div><div class="r"><span>Round 2</span><div class="bars"><span>train</span><span class="te">check</span><span>train</span><span>train</span><span>train</span></div></div><div class="r"><span>Round 3</span><div class="bars"><span>train</span><span>train</span><span class="te">check</span><span>train</span><span>train</span></div></div><div class="r"><span>Round 4</span><div class="bars"><span>train</span><span>train</span><span>train</span><span class="te">check</span><span>train</span></div></div><div class="r"><span>Round 5</span><div class="bars"><span>train</span><span>train</span><span>train</span><span>train</span><span class="te">check</span></div></div></div>
+    </div>
     <p>Read these before the next activity. Each card gives the definition, the notation, a business example, and a common mix-up.</p>
     <div class="defs">
       <div class="def">
@@ -1571,7 +1746,7 @@ svg.plot .gr{stroke:var(--line);stroke-width:1}
         <h3>Confusion matrix</h3>
         <p>A table that counts every combination of actual class and predicted class.</p>
         <div class="formula">for two classes: true positives (TP), false positives (FP), false negatives (FN), true negatives (TN)</div>
-        <p class="ex"><b>Example:</b> The 3 &times; 3 table printed by <code>confusion_matrix()</code> in tonight's code.</p>
+        <p class="ex"><b>Example:</b> The 3 &times; 3 table drawn by <code>ConfusionMatrixDisplay</code> in tonight's notebook.</p>
         <p class="mis"><b>Common mix-up:</b> Tools disagree on layout. scikit-learn puts the actual class in rows, but some tools flip it. Check before you read one.</p>
       </div>
       <div class="def">
@@ -1726,7 +1901,12 @@ svg.plot .gr{stroke:var(--line);stroke-width:1}
       <div class="box"><h3>In tonight's vocabulary</h3><p>Missing 67% of cases means recall was about 33%. Alerting on 18% of patients, most of whom did not have sepsis, means low precision. Clinicians got many alerts and little help.</p></div>
       <div class="box"><h3>The lesson</h3><p>The developer reported its own performance figures. An independent test on one hospital's patients came in much lower. A test score counts only if the test data resembles where the model will be used.</p></div>
     </div>
-    <p class="lede">Discuss: you are buying a model from a vendor. What three questions do you ask before you sign?</p>
+    <p class="tpsq">Think-pair-share: you are buying a model from a vendor. What three questions do you ask before you sign?</p>
+    <div class="tps">
+      <div><h3>Think <small>1 minute</small></h3><p>On your own, write down three questions you would ask the vendor.</p></div>
+      <div><h3>Pair <small>3 minutes</small></h3><p>Compare lists with a neighbor. Agree on the one question that would have caught the sepsis model's problem before it went live.</p></div>
+      <div><h3>Share <small>3 minutes</small></h3><p>A few pairs read their question aloud. We build one vendor checklist as a class.</p></div>
+    </div>
     <p class="src">Sources: Wong, A., et al. (2021). <a href="https://doi.org/10.1001/jamainternmed.2021.2626" target="_blank" rel="noopener">External validation of a widely implemented proprietary sepsis prediction model in hospitalized patients.</a> <i>JAMA Internal Medicine, 181</i>(8), 1065&ndash;1070; Michigan Medicine, <a href="https://www.michiganmedicine.org/health-lab/popular-sepsis-prediction-tool-less-accurate-claimed" target="_blank" rel="noopener">summary of the study</a> (2021).</p>
   </div>
 </section>
@@ -1754,6 +1934,7 @@ svg.plot .gr{stroke:var(--line);stroke-width:1}
     <div class="defs">
       <div class="def">
         <h3>Hyperparameter tuning</h3>
+        <svg class="defart" viewBox="0 0 360 125" role="img" aria-label="Bar chart of cross-validated scores for four values of C, with the best one highlighted"><rect x="40" y="41" width="52" height="59" rx="3" style="fill:var(--teal)"/><text x="66" y="35.57142857142857" text-anchor="middle" style="font-size:12px">0.52</text><text x="66" y="117" text-anchor="middle" style="font-size:12px">C = 0.01</text><rect x="120" y="30" width="52" height="70" rx="3" style="fill:var(--teal)"/><text x="146" y="25.285714285714278" text-anchor="middle" style="font-size:12px">0.61</text><text x="146" y="117" text-anchor="middle" style="font-size:12px">C = 0.1</text><rect x="200" y="27" width="52" height="73" rx="3" style="fill:var(--gold)"/><text x="226" y="21.857142857142847" text-anchor="middle" style="fill:var(--ink);font-size:12px">0.64</text><text x="226" y="117" text-anchor="middle" style="font-size:12px">C = 1</text><rect x="280" y="31" width="52" height="69" rx="3" style="fill:var(--teal)"/><text x="306" y="26.428571428571416" text-anchor="middle" style="font-size:12px">0.60</text><text x="306" y="117" text-anchor="middle" style="font-size:12px">C = 10</text><line x1="30" y1="100" x2="350" y2="100" style="stroke:var(--muted)"/></svg>
         <p>Searching for the hyperparameter values that give the best validation performance.</p>
         <div class="formula">grid search: try every value in a list, such as C &isin; {0.01, 0.1, 1, 10}, with cross-validation for each</div>
         <p class="ex"><b>Example:</b> Tuning the number of trees and their depth in a churn model.</p>
@@ -1761,6 +1942,7 @@ svg.plot .gr{stroke:var(--line);stroke-width:1}
       </div>
       <div class="def">
         <h3>Ensemble</h3>
+        <svg class="defart" viewBox="0 0 360 125" role="img" aria-label="Three different models feeding one combined prediction"><defs><marker id="enA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs><rect x="8" y="8" width="140" height="30" rx="6" style="fill:var(--surface);stroke:var(--teal);stroke-width:2"/><text x="78.0" y="27.0" text-anchor="middle" style="fill:var(--ink);font-size:12px">logistic regression</text><line x1="150" y1="23" x2="212" y2="50" style="stroke:var(--muted);stroke-width:2" marker-end="url(#enA)"/><rect x="8" y="46" width="140" height="30" rx="6" style="fill:var(--surface);stroke:var(--gold);stroke-width:2"/><text x="78.0" y="65.0" text-anchor="middle" style="fill:var(--ink);font-size:12px">decision tree</text><line x1="150" y1="61" x2="212" y2="62" style="stroke:var(--muted);stroke-width:2" marker-end="url(#enA)"/><rect x="8" y="84" width="140" height="30" rx="6" style="fill:var(--surface);stroke:var(--maroon);stroke-width:2"/><text x="78.0" y="103.0" text-anchor="middle" style="fill:var(--ink);font-size:12px">k-NN</text><line x1="150" y1="99" x2="212" y2="74" style="stroke:var(--muted);stroke-width:2" marker-end="url(#enA)"/><circle cx="240" cy="62" r="28" style="fill:var(--gold-soft);stroke:var(--gold);stroke-width:2"/><text x="240" y="66" text-anchor="middle" style="fill:var(--ink);font-size:12px">combine</text><line x1="270" y1="62" x2="300" y2="62" style="stroke:var(--muted);stroke-width:2" marker-end="url(#enA)"/><rect x="302" y="46" width="50" height="32" rx="6" style="fill:var(--surface);stroke:var(--ink);stroke-width:2"/><text x="327.0" y="66.0" text-anchor="middle" style="fill:var(--ink);font-size:15px">&#375;</text></svg>
         <p>A model that combines the predictions of several models.</p>
         <div class="formula">&#375; = majority vote (classification) or average (regression) of f<sub>1</sub>(x), &hellip;, f<sub>m</sub>(x)</div>
         <p class="ex"><b>Example:</b> Averaging a statistical sales forecast with a machine learning forecast.</p>
@@ -1768,6 +1950,7 @@ svg.plot .gr{stroke:var(--line);stroke-width:1}
       </div>
       <div class="def">
         <h3>Majority vote</h3>
+        <svg class="defart" viewBox="0 0 360 125" role="img" aria-label="Three models vote, two say fraud, so the transaction is flagged"><defs><marker id="voA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs><rect x="8" y="8" width="130" height="30" rx="6" style="fill:var(--surface);stroke:var(--maroon);stroke-width:2"/><text x="73.0" y="27.0" text-anchor="middle" style="fill:var(--ink);font-size:12px">Model 1: fraud</text><line x1="140" y1="23" x2="182" y2="50" style="stroke:var(--muted);stroke-width:2" marker-end="url(#voA)"/><rect x="8" y="46" width="130" height="30" rx="6" style="fill:var(--surface);stroke:var(--maroon);stroke-width:2"/><text x="73.0" y="65.0" text-anchor="middle" style="fill:var(--ink);font-size:12px">Model 2: fraud</text><line x1="140" y1="61" x2="182" y2="62" style="stroke:var(--muted);stroke-width:2" marker-end="url(#voA)"/><rect x="8" y="84" width="130" height="30" rx="6" style="fill:var(--surface);stroke:var(--teal);stroke-width:2"/><text x="73.0" y="103.0" text-anchor="middle" style="fill:var(--ink);font-size:12px">Model 3: OK</text><line x1="140" y1="99" x2="182" y2="74" style="stroke:var(--muted);stroke-width:2" marker-end="url(#voA)"/><rect x="184" y="34" width="86" height="56" rx="6" style="fill:var(--surface);stroke:var(--gold);stroke-width:2"/><text x="227" y="56" text-anchor="middle" style="fill:var(--ink);font-size:12px">fraud: 2</text><text x="227" y="76" text-anchor="middle" style="font-size:12px">OK: 1</text><line x1="272" y1="62" x2="292" y2="62" style="stroke:var(--muted);stroke-width:2" marker-end="url(#voA)"/><rect x="294" y="44" width="60" height="36" rx="6" style="fill:var(--bad-soft);stroke:var(--maroon);stroke-width:2"/><text x="324.0" y="66.0" text-anchor="middle" style="fill:var(--ink);font-size:12px">Flag it</text></svg>
         <p>An ensemble rule in which each model votes and the class with the most votes wins.</p>
         <div class="formula">n independent models, each right with probability p:<br>P(majority right) = &Sigma;<sub>k &gt; n/2</sub> C(n, k) p<sup>k</sup>(1 &minus; p)<sup>n&minus;k</sup></div>
         <p class="ex"><b>Example:</b> Three fraud models. Flag a transaction when at least two of them say fraud.</p>
@@ -1775,8 +1958,9 @@ svg.plot .gr{stroke:var(--line);stroke-width:1}
       </div>
       <div class="def">
         <h3>Random forest</h3>
+        <svg class="defart" viewBox="0 0 360 125" role="img" aria-label="Trees trained on random samples of the rows vote on the answer"><defs><marker id="rfA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs><rect x="6" y="36" width="60" height="52" rx="4" style="fill:var(--surface);stroke:var(--muted);stroke-width:2"/><line x1="12" y1="47" x2="60" y2="47" style="stroke:var(--line);stroke-width:3"/><line x1="12" y1="57" x2="60" y2="57" style="stroke:var(--line);stroke-width:3"/><line x1="12" y1="67" x2="60" y2="67" style="stroke:var(--line);stroke-width:3"/><line x1="12" y1="77" x2="60" y2="77" style="stroke:var(--line);stroke-width:3"/><text x="36" y="104" text-anchor="middle" style="font-size:11px">all rows</text><line x1="68" y1="62" x2="104" y2="22" style="stroke:var(--muted);stroke-width:2" marker-end="url(#rfA)"/><path d="M118 9L128 27L108 27z" style="fill:var(--good)"/><rect x="116" y="27" width="4" height="7" style="fill:var(--muted)"/><text x="136" y="24" text-anchor="start" style="font-size:11px">sample 1:</text><text x="204" y="24" text-anchor="start" style="fill:var(--ink);font-size:12px;font-weight:700">pos</text><line x1="234" y1="20" x2="270" y2="50" style="stroke:var(--muted);stroke-width:2" marker-end="url(#rfA)"/><line x1="68" y1="62" x2="104" y2="62" style="stroke:var(--muted);stroke-width:2" marker-end="url(#rfA)"/><path d="M118 49L128 67L108 67z" style="fill:var(--good)"/><rect x="116" y="67" width="4" height="7" style="fill:var(--muted)"/><text x="136" y="64" text-anchor="start" style="font-size:11px">sample 2:</text><text x="204" y="64" text-anchor="start" style="fill:var(--ink);font-size:12px;font-weight:700">pos</text><line x1="234" y1="60" x2="270" y2="60" style="stroke:var(--muted);stroke-width:2" marker-end="url(#rfA)"/><line x1="68" y1="62" x2="104" y2="102" style="stroke:var(--muted);stroke-width:2" marker-end="url(#rfA)"/><path d="M118 89L128 107L108 107z" style="fill:var(--bad)"/><rect x="116" y="107" width="4" height="7" style="fill:var(--muted)"/><text x="136" y="104" text-anchor="start" style="font-size:11px">sample 3:</text><text x="204" y="104" text-anchor="start" style="fill:var(--ink);font-size:12px;font-weight:700">neg</text><line x1="234" y1="100" x2="270" y2="70" style="stroke:var(--muted);stroke-width:2" marker-end="url(#rfA)"/><text x="310" y="56" text-anchor="middle" style="font-size:12px">vote:</text><text x="310" y="76" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">pos</text></svg>
         <p>An ensemble of decision trees, each trained on a random sample of the records and features so that the trees disagree.</p>
-        <div class="formula"><code>RandomForestClassifier(n_estimators=500)</code></div>
+        <div class="formula"><code>RandomForestClassifier(n_estimators=100)</code></div>
         <p class="ex"><b>Example:</b> A common strong default for structured data such as credit scoring.</p>
         <p class="mis"><b>Common mix-up:</b> Random forest is not random guessing. The randomness makes the trees different so that their errors cancel out.</p>
       </div>
@@ -1789,14 +1973,13 @@ svg.plot .gr{stroke:var(--line);stroke-width:1}
   <div class="inner">
     <div class="kicker">Improve</div>
     <h2>When the model isn't good enough, you have four levers</h2>
-    <div class="tabs" role="tablist" data-tabs="lev">
-      <button role="tab" aria-selected="true" data-t="0">Data</button>
-      <button role="tab" aria-selected="false" data-t="1">Model selection</button>
-      <button role="tab" aria-selected="false" data-t="2">Hyperparameters</button>
-      <button role="tab" aria-selected="false" data-t="3">Training strategy</button>
+    <div class="panels">
+      <div class="pc"><h3><span class="num">1</span>Data</h3><dl><dt>What you do</dt><dd>Add more examples, fix wrong labels, remove duplicates, and choose more relevant features.</dd><dt>Why it works</dt><dd>More data makes it harder for a flexible model to memorize, so it reduces overfitting. Cleaner data removes patterns that were never real.</dd><dt>Example tonight</dt><dd>Use 100,000 reviews instead of 20,000, or keep 5,000 word columns instead of 2,000.</dd><dt>Watch out</dt><dd>More of the same biased data gives you a more confident biased model.</dd></dl></div>
+      <div class="pc"><h3><span class="num">2</span>Model selection</h3><dl><dt>What you do</dt><dd>Try a different model family, or combine several models into an ensemble.</dd><dt>Why it works</dt><dd>Different families can capture different shapes of pattern. Ensembles average away the individual mistakes of their members.</dd><dt>Example tonight</dt><dd>Replace logistic regression with a random forest, which is an ensemble of trees.</dd><dt>Watch out</dt><dd>A more complex model costs more to run, explain, and maintain. The Netflix case later is about exactly that.</dd></dl></div>
+      <div class="pc"><h3><span class="num">3</span>Hyperparameters</h3><dl><dt>What you do</dt><dd>Search for better values of the settings you choose before training, such as k in k-nearest neighbors or C in logistic regression.</dd><dt>Why it works</dt><dd>Hyperparameters control how flexible the model is. The defaults are reasonable guesses, not the best values for your data.</dd><dt>Example tonight</dt><dd><code>GridSearchCV</code> tries four values of C and keeps the best.</dd><dt>Watch out</dt><dd>Tune on the training data only. If you tune against the test set, the test score stops being an honest estimate.</dd></dl></div>
+      <div class="pc"><h3><span class="num">4</span>Training strategy</h3><dl><dt>What you do</dt><dd>Use k-fold cross-validation instead of a single split when you compare options.</dd><dt>Why it works</dt><dd>Every comparison rests on k scores instead of one, so you are less likely to pick a winner by luck.</dd><dt>Example tonight</dt><dd><code>cross_val_score(model, X_train, y_train, cv=5)</code></dd><dt>Watch out</dt><dd>It costs k times the computing. For large neural networks, that is often too expensive, and a single validation set is used instead.</dd></dl></div>
     </div>
-    <div class="panel" role="tabpanel" id="levPanel"></div>
-    <div class="warn"><b>Order matters.</b> Try the levers from left to right. Better data usually beats a fancier model, and it is the lever analysts reach for last.</div>
+    <div class="warn"><b>Order matters.</b> Try the levers in this order, 1 to 4. Better data usually beats a fancier model, and it is the lever analysts reach for last.</div>
   </div>
 </section>
 
@@ -1837,7 +2020,12 @@ svg.plot .gr{stroke:var(--line);stroke-width:1}
       <div class="box"><h3>What Netflix did</h3><p>Netflix took the two strongest methods from the first-year blend and adapted them for production. It evaluated the final grand-prize ensemble and decided the added accuracy did not justify the engineering effort to deploy it. By then the business was shifting from DVDs by mail to streaming.</p></div>
       <div class="box"><h3>The lesson</h3><p>An ensemble can win on accuracy and still lose on cost. A model has to be built, run, monitored, and updated. The best model for the business is the one whose gain is worth its upkeep.</p></div>
     </div>
-    <p class="lede">Discuss: what would have to be true for a 1% accuracy gain to be worth a year of engineering?</p>
+    <p class="tpsq">Think-pair-share: what would have to be true for a 1% accuracy gain to be worth a year of engineering?</p>
+    <div class="tps">
+      <div><h3>Think <small>1 minute</small></h3><p>On your own, write down one condition that would make it worth it.</p></div>
+      <div><h3>Pair <small>3 minutes</small></h3><p>With a neighbor, name one business where a 1% gain would pay for itself and one where it would not. What makes them different?</p></div>
+      <div><h3>Share <small>3 minutes</small></h3><p>Pairs share their two businesses. We list what the "worth it" cases have in common.</p></div>
+    </div>
     <p class="src">Source: Amatriain, X., &amp; Basilico, J. (2012). <a href="https://netflixtechblog.com/netflix-recommendations-beyond-the-5-stars-part-1-55838468f429" target="_blank" rel="noopener">Netflix recommendations: Beyond the 5 stars (Part 1).</a> Netflix Technology Blog.</p>
   </div>
 </section>
@@ -1852,7 +2040,7 @@ svg.plot .gr{stroke:var(--line);stroke-width:1}
       <div class="code" data-code="c5"></div>
       <div class="band-detail" data-codeout="c5" aria-live="polite">Tap a line of code.</div>
     </div>
-    <p class="note">Notice what the search never touches: the test set. All the tuning happens inside the training data. The test set is used once, at the very end, for the number you report.</p>
+    <p class="note">Notice what the search never touches: the test set. All the tuning happens inside the training data. The test set stays in the vault until the end, for the number you report.</p>
   </div>
 </section>
 
@@ -1865,6 +2053,7 @@ svg.plot .gr{stroke:var(--line);stroke-width:1}
     <div class="defs">
       <div class="def">
         <h3>Bag of words</h3>
+        <svg class="defart" viewBox="0 0 360 128" role="img" aria-label="A review turned into a row of word presence flags"><defs><marker id="bowArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs><rect x="80" y="6" width="200" height="30" rx="6" style="fill:var(--bg);stroke:var(--muted);stroke-dasharray:4 3"/><text x="180" y="26" text-anchor="middle" style="fill:var(--ink);font-size:13px">“Not bad, actually good.”</text><line x1="180" y1="38" x2="180" y2="58" style="stroke:var(--muted);stroke-width:2" marker-end="url(#bowArr)"/><rect x="6" y="62" width="56" height="44" style="fill:var(--teal-soft);stroke:var(--line)"/><text x="34" y="78" text-anchor="middle" style="font-size:11px">actually</text><text x="34" y="99" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">1</text><rect x="64" y="62" width="56" height="44" style="fill:var(--teal-soft);stroke:var(--line)"/><text x="92" y="78" text-anchor="middle" style="font-size:11px">bad</text><text x="92" y="99" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">1</text><rect x="122" y="62" width="56" height="44" style="fill:var(--teal-soft);stroke:var(--line)"/><text x="150" y="78" text-anchor="middle" style="font-size:11px">good</text><text x="150" y="99" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">1</text><rect x="180" y="62" width="56" height="44" style="fill:var(--teal-soft);stroke:var(--line)"/><text x="208" y="78" text-anchor="middle" style="font-size:11px">not</text><text x="208" y="99" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">1</text><rect x="238" y="62" width="56" height="44" style="fill:var(--surface);stroke:var(--line)"/><text x="266" y="78" text-anchor="middle" style="font-size:11px">love</text><text x="266" y="99" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">0</text><rect x="296" y="62" width="56" height="44" style="fill:var(--surface);stroke:var(--line)"/><text x="324" y="78" text-anchor="middle" style="font-size:11px">refund</text><text x="324" y="99" text-anchor="middle" style="fill:var(--ink);font-size:15px;font-weight:700">0</text><text x="180" y="122" text-anchor="middle" style="font-size:11px">Word order is gone: “not good, actually bad” gives the same row.</text></svg>
         <p>Representing a document by which words it contains, or how often, ignoring word order.</p>
         <div class="formula">review &rarr; vector of length V (the vocabulary size). Entry j = 1 if word j appears.</div>
         <p class="ex"><b>Example:</b> Tonight's <code>CountVectorizer</code> with V = 2,000.</p>
@@ -1872,6 +2061,7 @@ svg.plot .gr{stroke:var(--line);stroke-width:1}
       </div>
       <div class="def">
         <h3>Feature engineering</h3>
+        <svg class="defart" viewBox="0 0 360 125" role="img" aria-label="A ring of points becomes separable after adding a distance feature"><defs><marker id="feA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs><rect x="6" y="6" width="110" height="110" style="fill:none;stroke:var(--muted)"/><circle cx="105" cy="61" r="4.5" style="fill:var(--maroon)"/><circle cx="97" cy="87" r="4.5" style="fill:var(--maroon)"/><circle cx="75" cy="103" r="4.5" style="fill:var(--maroon)"/><circle cx="47" cy="103" r="4.5" style="fill:var(--maroon)"/><circle cx="25" cy="87" r="4.5" style="fill:var(--maroon)"/><circle cx="17" cy="61" r="4.5" style="fill:var(--maroon)"/><circle cx="25" cy="35" r="4.5" style="fill:var(--maroon)"/><circle cx="47" cy="19" r="4.5" style="fill:var(--maroon)"/><circle cx="75" cy="19" r="4.5" style="fill:var(--maroon)"/><circle cx="97" cy="35" r="4.5" style="fill:var(--maroon)"/><circle cx="61" cy="61" r="4.5" style="fill:var(--teal)"/><circle cx="73" cy="67" r="4.5" style="fill:var(--teal)"/><circle cx="51" cy="69" r="4.5" style="fill:var(--teal)"/><circle cx="67" cy="49" r="4.5" style="fill:var(--teal)"/><circle cx="53" cy="52" r="4.5" style="fill:var(--teal)"/><circle cx="75" cy="57" r="4.5" style="fill:var(--teal)"/><line x1="122" y1="61" x2="172" y2="61" style="stroke:var(--muted);stroke-width:2" marker-end="url(#feA)"/><text x="147" y="50" text-anchor="middle" style="font-size:11px">add x₃ =</text><text x="147" y="80" text-anchor="middle" style="font-size:11px">x₁² + x₂²</text><line x1="180" y1="90" x2="352" y2="90" style="stroke:var(--muted)"/><text x="266" y="112" text-anchor="middle" style="font-size:11px">x₃: distance from the center, squared</text><circle cx="192" cy="78" r="4.5" style="fill:var(--teal)"/><circle cx="200" cy="78" r="4.5" style="fill:var(--teal)"/><circle cx="207" cy="78" r="4.5" style="fill:var(--teal)"/><circle cx="214" cy="78" r="4.5" style="fill:var(--teal)"/><circle cx="222" cy="78" r="4.5" style="fill:var(--teal)"/><circle cx="229" cy="78" r="4.5" style="fill:var(--teal)"/><circle cx="300" cy="78" r="4.5" style="fill:var(--maroon)"/><circle cx="308" cy="70" r="4.5" style="fill:var(--maroon)"/><circle cx="315" cy="78" r="4.5" style="fill:var(--maroon)"/><circle cx="322" cy="74" r="4.5" style="fill:var(--maroon)"/><circle cx="330" cy="78" r="4.5" style="fill:var(--maroon)"/><circle cx="337" cy="74" r="4.5" style="fill:var(--maroon)"/><circle cx="344" cy="70" r="4.5" style="fill:var(--maroon)"/><circle cx="305" cy="70" r="4.5" style="fill:var(--maroon)"/><circle cx="326" cy="70" r="4.5" style="fill:var(--maroon)"/><circle cx="340" cy="74" r="4.5" style="fill:var(--maroon)"/><line x1="265" y1="30" x2="265" y2="96" style="stroke:var(--gold);stroke-width:3"/><text x="265" y="24" text-anchor="middle" style="fill:var(--ink);font-size:11px">one straight cut</text></svg>
         <p>Designing input features by hand, using knowledge of the problem.</p>
         <div class="formula">for the ring: add x<sub>3</sub> = x<sub>1</sub>&sup2; + x<sub>2</sub>&sup2;, and a straight boundary can separate it</div>
         <p class="ex"><b>Example:</b> Adding "days since last purchase" to a churn model.</p>
@@ -1879,6 +2069,7 @@ svg.plot .gr{stroke:var(--line);stroke-width:1}
       </div>
       <div class="def">
         <h3>Representation learning</h3>
+        <svg class="defart" viewBox="0 0 360 118" role="img" aria-label="Raw text passes through learned layers to a prediction, all trained together"><defs><marker id="rpA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs><rect x="4" y="26" width="74" height="40" rx="6" style="fill:var(--bg);stroke:var(--muted);stroke-width:2"/><text x="41.0" y="50.0" text-anchor="middle" style="fill:var(--ink);font-size:12px">raw text</text><line x1="80" y1="46" x2="93" y2="46" style="stroke:var(--muted);stroke-width:2" marker-end="url(#rpA)"/><rect x="94" y="26" width="74" height="40" rx="6" style="fill:var(--gold-soft);stroke:var(--gold);stroke-width:2"/><text x="131.0" y="50.0" text-anchor="middle" style="fill:var(--ink);font-size:12px">layer 1</text><line x1="170" y1="46" x2="183" y2="46" style="stroke:var(--muted);stroke-width:2" marker-end="url(#rpA)"/><rect x="184" y="26" width="74" height="40" rx="6" style="fill:var(--gold-soft);stroke:var(--gold);stroke-width:2"/><text x="221.0" y="50.0" text-anchor="middle" style="fill:var(--ink);font-size:12px">layer 2</text><line x1="260" y1="46" x2="273" y2="46" style="stroke:var(--muted);stroke-width:2" marker-end="url(#rpA)"/><rect x="274" y="26" width="74" height="40" rx="6" style="fill:var(--bad-soft);stroke:var(--maroon);stroke-width:2"/><text x="311.0" y="50.0" text-anchor="middle" style="fill:var(--ink);font-size:12px">prediction</text><text x="140" y="18" text-anchor="middle" style="font-size:11px">learned features</text><path d="M8 78 V88 H350 V78" style="fill:none;stroke:var(--teal);stroke-width:2"/><text x="180" y="108" text-anchor="middle" style="fill:var(--ink);font-size:12px">all trained together, from the examples</text></svg>
         <p>Letting the model learn its own features from raw data, as part of training. This is what deep learning does.</p>
         <div class="formula">raw input &rarr; learned features &rarr; prediction, all trained together</div>
         <p class="ex"><b>Example:</b> A network that learns which word patterns signal sarcasm without anyone listing them.</p>
@@ -2102,39 +2293,6 @@ svg.plot .gr{stroke:var(--line);stroke-width:1}
     $('pollOut').textContent=n===0?'Select the ones you used.':'You selected '+n+' of '+pollChips.length+'. Every one of them is a trained model making a prediction about you.';
   });
 
-  // ---- tabs ----
-  const tabData={
-    pol:[
-      {'Within 24 hours':'10% deduction','24 to 48 hours':'20% deduction','48 to 72 hours':'30% deduction','More than 72 hours':'40% deduction','The idea':'Submit on time so you can use the feedback. When life gets in the way, late work is still worth submitting.'},
-      {'Ask ahead':'If you know you will need more time, email me at least one day before the deadline with a brief explanation. We will work out a plan together.','One free extension':'Everyone gets one "no questions asked" extension on an individual assignment. Tell me you are using it and there is no deduction.'},
-      {'Encouraged':'Working through problems together. Explaining an idea to someone else is one of the best ways to learn it.','The Whiteboard Rule':'Discuss the problem on a whiteboard, notepad, or screen together. Once you understand it, step away, erase the shared work, and write your submission alone.','Not allowed':'Sharing files, copying text or code, or looking at another student’s screen while you write. Matching logic, variable names, comments, or unusual errors will be treated as an Honor Code violation.'},
-      {'Allowed':'You may use AI tools to help write code in this course. You will be calling AI models from code later in the term, so pretending they don’t exist would make no sense.','Required':'You must be able to explain and defend every choice in what you submit: why this model, why this metric, what this line does.','How it shows up':'Labs ask you to predict before you run and explain afterward. Expect to defend your work out loud in class.','Transparency':'I hold myself to the same standard. My own declaration of AI use is in the syllabus.'},
-      {'What':'You may revise and resubmit one lab for an improved grade.','How':'Revisions are accepted until Session 8 (Tuesday, May 4). Re-upload your lab on Canvas, then email me, since Canvas doesn’t always notify me.'}
-    ],
-    fam:[
-      {'How it works':'Gives every feature a weight, adds them up, and turns the total into a probability. The boundary between classes is a straight line.','Good for':'A first baseline on almost any classification problem. It trains fast, and you can read the weights to see which words push a review toward negative.','Watch out':'It cannot capture patterns that depend on combinations of features unless you build those combinations yourself.','In scikit-learn':'<code>LogisticRegression()</code>'},
-      {'How it works':'Stores the training examples. To classify a new case, it finds the k most similar stored examples and takes a vote.','Good for':'Small datasets where "similar cases have similar outcomes" is a reasonable assumption.','Watch out':'Slow on large data, because every prediction searches the whole training set. Sensitive to the choice of k and to features on different scales.','In scikit-learn':'<code>KNeighborsClassifier(n_neighbors=5)</code>'},
-      {'How it works':'A decision tree asks a sequence of yes-or-no questions about the features. A random forest trains many different trees and lets them vote.','Good for':'Structured business data with a mix of numbers and categories. Forests are strong performers with little tuning.','Watch out':'A single deep tree memorizes its training data. Forests fix much of that but are harder to explain to a manager.','In scikit-learn':'<code>DecisionTreeClassifier()</code>, <code>RandomForestClassifier()</code>'},
-      {'How it works':'Finds the boundary that leaves the widest possible margin between the classes. With a kernel, that boundary can curve.','Good for':'Medium-sized datasets with many features, including text represented as word counts.','Watch out':'Training time grows quickly with the number of examples, and the kernel and its settings need tuning.','In scikit-learn':'<code>LinearSVC()</code>, <code>SVC(kernel="rbf")</code>'},
-      {'How it works':'Layers of simple units, each a weighted sum passed through a non-linear function. Stacking layers lets the model build its own features.','Good for':'Unstructured data: text, images, audio. This is where the other four families fall behind.','Watch out':'Needs more data and computing than the others, has many settings, and overfits easily. It is the subject of the rest of this course.','In scikit-learn':'<code>MLPClassifier()</code>. From Session 2 we use Keras instead.'}
-    ],
-    lev:[
-      {'What you do':'Add more examples, fix wrong labels, remove duplicates, and choose more relevant features.','Why it works':'More data makes it harder for a flexible model to memorize, so it reduces overfitting. Cleaner data removes patterns that were never real.','Example tonight':'Use 100,000 reviews instead of 20,000, or keep 5,000 word columns instead of 2,000.','Watch out':'More of the same biased data gives you a more confident biased model.'},
-      {'What you do':'Try a different model family, or combine several models into an ensemble.','Why it works':'Different families can capture different shapes of pattern. Ensembles average away the individual mistakes of their members.','Example tonight':'Replace logistic regression with a random forest, which is an ensemble of trees.','Watch out':'A more complex model costs more to run, explain, and maintain. The Netflix case later is about exactly that.'},
-      {'What you do':'Search for better values of the settings you choose before training, such as k in k-nearest neighbors or C in logistic regression.','Why it works':'Hyperparameters control how flexible the model is. The defaults are reasonable guesses, not the best values for your data.','Example tonight':'<code>GridSearchCV</code> tries four values of C and keeps the best.','Watch out':'Tune on the training data only. If you tune against the test set, the test score stops being an honest estimate.'},
-      {'What you do':'Use k-fold cross-validation instead of a single split when you compare options.','Why it works':'Every comparison rests on k scores instead of one, so you are less likely to pick a winner by luck.','Example tonight':'<code>cross_val_score(model, X_train, y_train, cv=5)</code>','Watch out':'It costs k times the computing. For large neural networks, that is often too expensive, and a single validation set is used instead.'}
-    ]
-  };
-  document.querySelectorAll('[data-tabs]').forEach(tl=>{
-    const key=tl.dataset.tabs,panel=$(key+'Panel'),btns=tl.querySelectorAll('button');
-    function show(i){
-      panel.innerHTML='<dl>'+Object.entries(tabData[key][i]).map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join('')+'</dl>';
-      btns.forEach(b=>b.setAttribute('aria-selected',+b.dataset.t===i?'true':'false'));
-    }
-    btns.forEach(b=>b.onclick=()=>show(+b.dataset.t));
-    show(0);
-  });
-
   // ---- course map ----
   const sessions=[
     ['Machine learning review','Tonight. Supervised and unsupervised learning, generalization, metrics, and how to improve a model.','A classical baseline that predicts sentiment from review text.'],
@@ -2332,72 +2490,75 @@ svg.plot .gr{stroke:var(--line);stroke-width:1}
   // ---- code tours ----
   const tours={
     c1:[
-      ['import sys','Gives access to information about the Python that is running.'],
-      ['import pandas as pd','pandas loads and handles tables of data. You used it in earlier courses.'],
-      ['import sklearn','scikit-learn, the standard Python library for classical machine learning. Everything we build tonight comes from it.'],
+      ['import sys, sklearn','sys tells us which Python is running. sklearn is scikit-learn, the standard library for classical machine learning. Everything we build tonight comes from it.'],
       ['import tensorflow as tf','TensorFlow is the deep learning library we start using in Session 2. Tonight we only check that it is there.'],
-      ['',''],
       ['print("Python", sys.version.split()[0])','Prints the Python version. If something later behaves oddly, version numbers are the first thing anyone will ask you for.'],
-      ['print("pandas", pd.__version__)',''],
-      ['print("scikit-learn", sklearn.__version__)',''],
-      ['print("TensorFlow", tf.__version__)',''],
-      ['print("GPU:", tf.config.list_physical_devices("GPU"))','Lists any graphics processors Colab has given you. An empty list means you are on a CPU, which is all tonight’s models need.']
+      ['print("scikit-learn", sklearn.__version__)','The scikit-learn version.'],
+      ['print("TensorFlow", tf.__version__, "(we start using it next week)")','The TensorFlow version. Nothing uses it tonight.'],
+      ['print("GPU:", tf.config.list_physical_devices("GPU"), "(an empty list is fine tonight)")','Lists any graphics processors Colab has given you. An empty list means you are on a CPU, which is all tonight’s models need.']
     ],
     c2:[
-      ['from sklearn.model_selection import train_test_split','The function that holds back test data.'],
-      ['from sklearn.feature_extraction.text import CountVectorizer','The tool that turns text into word columns.'],
+      ['DATA_URL = "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/review_categories/All_Beauty.jsonl.gz"','Where the All Beauty file from the Amazon Reviews 2023 dataset lives.'],
+      ['DATA_FILE = "All_Beauty.jsonl.gz"','The name we save it under in Colab.'],
+      ['if not os.path.exists(DATA_FILE):','Download only if the file is not already there, so rerunning the cell is fast.'],
+      ['    urllib.request.urlretrieve(DATA_URL, DATA_FILE)','Downloads the file. This takes about a minute.'],
+      ['df_reviews = pd.read_json(DATA_FILE, lines=True)','Reads the file into a table. Each line of the file is one review.'],
       ['',''],
-      ['reviews = pd.read_json("All_Beauty.jsonl.gz", lines=True)','Reads the All Beauty file from the Amazon Reviews 2023 dataset. Each line of the file is one review.'],
-      ['reviews = reviews[["rating", "text"]].dropna()','Keeps the two columns we need: the stars and the review body.'],
-      ['reviews = reviews.sample(20000, random_state=1)','Takes a random 20,000 reviews so everything runs in seconds. random_state=1 means everyone in the room gets the same 20,000.'],
+      ['# Step 1 of our workflow, clean: drop missing, empty, and duplicate reviews','A comment. Python skips it, but it tells you which workflow step this is.'],
+      ['df_clean = df_reviews.dropna(subset=["text", "rating"])','Drops reviews missing their text or their stars.'],
+      ['df_clean = df_clean[df_clean["text"].str.strip() != ""]','Drops reviews whose text is blank.'],
+      ['df_clean = df_clean.drop_duplicates(subset=["user_id", "asin", "text"])','Drops repeats: the same customer posting the same text about the same product.'],
+      ['ts = df_clean["timestamp"]','When each review was posted.'],
+      ['posted = pd.to_datetime(ts, unit="ms") if pd.api.types.is_numeric_dtype(ts) else pd.to_datetime(ts)','Turns the timestamp into a date, whichever format the file uses.'],
+      ['df_clean = df_clean.assign(year=posted.dt.year)','Adds a year column.'],
+      ['df_sample = df_clean[df_clean["year"] <= 2020].sample(20000, random_state=1).reset_index(drop=True)','Keeps reviews from 2020 or earlier and takes a random 20,000, so everything runs in seconds. random_state=1 means everyone in the room gets the same 20,000. Lab 2 tests on newer reviews.'],
       ['',''],
       ['def to_label(stars):','A small function that converts stars into a class number.'],
       ['    return 0 if stars <= 2 else (1 if stars == 3 else 2)','1 or 2 stars becomes 0 (negative), 3 stars becomes 1 (neutral), 4 or 5 becomes 2 (positive).'],
-      ['y = reviews["rating"].apply(to_label).to_numpy()','y is the target: one class number per review. Because the target is a category, this is classification.'],
-      ['print(pd.Series(y).value_counts(normalize=True).round(3))','Shows the share of reviews in each class. Look at this before you look at any accuracy number. The largest share is the floor.'],
+      ['df_sample["sentiment"] = df_sample["rating"].apply(to_label)','The target: one class number per review. Because the target is a category, this is classification.'],
+      ['label_names = ["negative", "neutral", "positive"]','Names for classes 0, 1, and 2, used when we print results.'],
       ['',''],
-      ['text_train, text_test, y_train, y_test = train_test_split(','Splits the reviews and their labels into a training set and a test set.'],
-      ['    reviews["text"], y, test_size=0.3, random_state=1, stratify=y)','30% is held back for testing. stratify=y keeps the mix of negative, neutral, and positive the same in both sets.'],
+      ['df_sample["sentiment"].value_counts(normalize=True)','The share of reviews in each class. Look at this before you look at any accuracy number. The largest share is the floor.'],
+      ['',''],
+      ['text_train, text_test, y_train, y_test = train_test_split(','Step 2: splits the reviews and their labels into a training set and a test set.'],
+      ['    df_sample["text"], df_sample["sentiment"],','The input is the review text. The target is the sentiment.'],
+      ['    test_size=0.3, random_state=1, stratify=df_sample["sentiment"])','30% is held back for testing. stratify keeps the mix of negative, neutral, and positive the same in both sets.'],
       ['',''],
       ['vectorizer = CountVectorizer(max_features=2000, binary=True)','Keep the 2,000 most common words. Each review becomes a row of 2,000 zeros and ones: is this word present or not?'],
       ['X_train = vectorizer.fit_transform(text_train)','Learns the 2,000-word vocabulary from the training reviews, then converts them. "fit" is the learning part.'],
       ['X_test = vectorizer.transform(text_test)','Converts the test reviews using the vocabulary already learned. No "fit" here, so nothing is learned from the test set.']
     ],
     c3:[
-      ['from sklearn.linear_model import LogisticRegression','The linear classifier from the model families slide.'],
-      ['',''],
       ['model = LogisticRegression(max_iter=1000)','Creates an untrained model. max_iter gives the training search enough steps to finish.'],
       ['model.fit(X_train, y_train)','Training. The model searches for the weight on each of the 2,000 words that best separates the three classes, the way you searched for a slope and intercept.'],
       ['',''],
-      ['print("Training accuracy:", round(model.score(X_train, y_train), 3))','The practice exam: accuracy on reviews the model has already seen.'],
-      ['print("Test accuracy:    ", round(model.score(X_test, y_test), 3))','The actual exam: accuracy on the 6,000 reviews it has never seen. The gap between these two lines is your overfitting check.']
+      ['predictions = model.predict(X_test)','Asks the trained model for a label for every test review. We use these predictions in Step 5.'],
+      ['predictions[:10]','Shows the first ten: 0 is negative, 1 is neutral, 2 is positive.'],
+      ['',''],
+      ['print(f"Training accuracy: {model.score(X_train, y_train):.3f}")','The practice exam: accuracy on reviews the model has already seen. :.3f rounds to three decimals.'],
+      ['print(f"Test accuracy:     {model.score(X_test, y_test):.3f}")','The actual exam: accuracy on the 6,000 reviews it has never seen. The gap between these two lines is your overfitting check.']
     ],
     c4:[
-      ['from sklearn.dummy import DummyClassifier','A deliberately useless model, for comparison.'],
-      ['from sklearn.metrics import classification_report, confusion_matrix','The tools for looking past accuracy.'],
-      ['',''],
       ['floor = DummyClassifier(strategy="most_frequent").fit(X_train, y_train)','A "model" that always predicts the most common class. This is the accuracy trap, built on purpose.'],
       ['print("Always guess the most common class:", round(floor.score(X_test, y_test), 3))','The floor. Your real model’s accuracy only means something compared with this number.'],
       ['',''],
-      ['predictions = model.predict(X_test)','Asks the trained model for its prediction on every test review.'],
-      ['print(confusion_matrix(y_test, predictions))','A 3-by-3 table. Rows are the true class, columns are the predicted class. The diagonal holds the correct predictions and everything else is a specific kind of mistake.'],
-      ['print(classification_report(y_test, predictions,','Prints precision, recall, and F1 for each class separately.'],
-      ['      target_names=["negative", "neutral", "positive"]))','Labels the rows so you can read them. Find the recall for "negative": of the truly unhappy customers, what share did the model catch?']
+      ['print(classification_report(y_test, predictions, target_names=label_names))','Prints precision, recall, and F1 for each class, labeled by name. Find the recall for "negative": of the truly unhappy customers, what share did the model catch?'],
+      ['',''],
+      ['ConfusionMatrixDisplay.from_predictions(y_test, predictions, display_labels=label_names, cmap="Blues")','Draws the 3-by-3 confusion matrix. Rows are the true class, columns are the predicted class. The diagonal holds the correct predictions and everything else is a specific kind of mistake.'],
+      ['plt.title("Logistic regression on test reviews")','Adds a title to the chart.'],
+      ['plt.show()','Displays the chart.']
     ],
     c5:[
-      ['from sklearn.model_selection import cross_val_score, GridSearchCV','Cross-validation, and a search that uses it.'],
+      ['cv_scores = cross_val_score(LogisticRegression(max_iter=1000), X_train, y_train, cv=5)','Runs 5-fold cross-validation on a fresh copy of the model, using only the training data. It returns five accuracy scores, one per fold.'],
+      ['print(cv_scores.round(3))','The five scores. How far apart are they?'],
+      ['print(f"Average: {cv_scores.mean():.3f}   Spread (std): {cv_scores.std():.3f}")','Their average, and how much they vary. A big spread means a single split could have fooled you.'],
       ['',''],
-      ['scores = cross_val_score(LogisticRegression(max_iter=1000),','Runs 5-fold cross-validation on a fresh copy of the model.'],
-      ['                         X_train, y_train, cv=5, scoring="f1_macro")','Only the training data is used. "f1_macro" averages F1 across the three classes equally, so the small negative and neutral classes count as much as the large positive one.'],
-      ['print(scores.round(3), "average:", scores.mean().round(3))','Five scores, one per fold, and their average. How far apart are they?'],
-      ['',''],
-      ['search = GridSearchCV(LogisticRegression(max_iter=1000),','A grid search trains the model once for every setting you list, with cross-validation each time.'],
-      ['                      {"C": [0.01, 0.1, 1, 10]}, cv=5, scoring="f1_macro")','C controls flexibility. A small C holds the weights down, which makes a simpler model. A large C lets the weights grow. Four values times five folds is twenty training runs.'],
-      ['search.fit(X_train, y_train)','Runs all twenty, then retrains the winner on the full training set.'],
-      ['print(search.best_params_, round(search.best_score_, 3))','The winning value of C and its cross-validated score.'],
-      ['',''],
-      ['best = search.best_estimator_','The tuned model, ready to use.'],
-      ['print("Test accuracy after tuning:", round(best.score(X_test, y_test), 3))','The test set, used once at the end. Compare it with the untuned test accuracy from step 4.']
+      ['search = GridSearchCV(LogisticRegression(max_iter=1000, class_weight="balanced"),','A grid search trains the model once for every setting you list, with cross-validation each time. class_weight="balanced" makes a mistake on the rarer negative and neutral reviews count more.'],
+      ['                      param_grid={"C": [0.01, 0.1, 1, 10]},','C controls flexibility. A small C holds the weights down, which makes a simpler model. A large C lets the weights grow.'],
+      ['                      cv=3, scoring="f1_macro")','Three folds for each value: four values times three folds is twelve training runs. "f1_macro" averages F1 across the three classes equally, so the small classes count as much as the large positive one.'],
+      ['search.fit(X_train, y_train)','Runs all twelve, then retrains the winner on the full training set.'],
+      ['print("Best C:", search.best_params_)','The winning value of C.'],
+      ['print(f"Best cross-validated F1: {search.best_score_:.3f}")','Its cross-validated score. Still no test data involved.']
     ]
   };
   document.querySelectorAll('[data-code]').forEach(box=>{
@@ -2455,6 +2616,34 @@ svg.plot .gr{stroke:var(--line);stroke-width:1}
   kmBtns.forEach(b=>b.onclick=()=>{km.k=+b.dataset.km;press(kmBtns,b);kmInit()});
   kmInit();
 
+  // ---- elbow chart (k-means) ----
+  const kmInertia=(()=>{const out=[];
+    for(let k=1;k<=8;k++){let best=1e9;
+      for(let s=1;s<=12;s++){const r=rng(s*131+k),idx=kmPts.map((_,i)=>i),c=[];
+        for(let i=0;i<k;i++){const j=Math.floor(r()*idx.length);c.push(kmPts[idx.splice(j,1)[0]].slice())}
+        let a=kmPts.map(()=>-1);
+        for(let it=0;it<60;it++){let ch=false;
+          kmPts.forEach((p,i)=>{let b=0,bd=1e9;c.forEach((q,j)=>{const d=(p[0]-q[0])**2+(p[1]-q[1])**2;if(d<bd){bd=d;b=j}});if(a[i]!==b){a[i]=b;ch=true}});
+          c.forEach((q,j)=>{const m=kmPts.filter((_,i)=>a[i]===j);if(m.length){q[0]=m.reduce((t,p)=>t+p[0],0)/m.length;q[1]=m.reduce((t,p)=>t+p[1],0)/m.length}});
+          if(!ch)break}
+        const in_=kmPts.reduce((t,p,i)=>t+(p[0]-c[a[i]][0])**2+(p[1]-c[a[i]][1])**2,0);if(in_<best)best=in_}
+      out.push(best)}
+    return out})();
+  function kmElbowDraw(){
+    const ex=lin(1,8,50,400),mx=kmInertia[0],ey=lin(0,mx,170,16);
+    let g='<line class="ax" x1="50" x2="400" y1="170" y2="170"/><line class="ax" x1="50" x2="50" y1="10" y2="170"/>';
+    for(let k=1;k<=8;k++)g+='<text x="'+ex(k)+'" y="186" text-anchor="middle">'+k+'</text>';
+    g+='<text x="225" y="204" text-anchor="middle">Number of clusters (k)</text><text x="14" y="95" text-anchor="middle" transform="rotate(-90 14 95)">Inertia</text>';
+    g+='<line x1="'+ex(km.k)+'" x2="'+ex(km.k)+'" y1="10" y2="170" stroke="var(--gold)" stroke-width="12" opacity=".45"/>';
+    g+='<path d="'+kmInertia.map((v,i)=>(i?'L':'M')+ex(i+1)+' '+ey(v).toFixed(1)).join('')+'" fill="none" stroke="'+MAR+'" stroke-width="3"/>';
+    kmInertia.forEach((v,i)=>{g+='<circle cx="'+ex(i+1)+'" cy="'+ey(v).toFixed(1)+'" r="5" fill="'+MAR+'"/>'});
+    $('kmElbow').innerHTML=g;
+    const v=kmInertia[km.k-1],drop=km.k>1?Math.round(100*(kmInertia[km.k-2]-v)/kmInertia[km.k-2]):null,next=km.k<8?Math.round(100*(v-kmInertia[km.k])/v):null;
+    $('kmElbowMsg').textContent='Best inertia over 12 random starts for each k. At k = '+km.k+', inertia is '+Math.round(v)+'.'+(drop!==null?' Going from '+(km.k-1)+' to '+km.k+' clusters cut it by '+drop+'%.':'')+(next!==null?' One more cluster would cut it by another '+next+'%.':'')+' Where does the curve bend?';
+  }
+  kmBtns.forEach(b=>b.addEventListener('click',kmElbowDraw));
+  kmElbowDraw();
+
   // ---- generalization table ----
   const gen=[
     [95,90,0,'Learned the material. Strong on both, with a small gap.'],
@@ -2504,6 +2693,8 @@ svg.plot .gr{stroke:var(--line);stroke-width:1}
     $('ofDv').textContent=d;$('ofTr').textContent=cur.tr.toFixed(3);$('ofTe').textContent=cur.te>9.99?'over 10':cur.te.toFixed(3);
     const dx=cur.te<=ofBest.te*1.6?'Good fit: both errors are low.':d<ofBest.d?'Underfitting: both errors are high.':'Overfitting: training error keeps falling while test error climbs.';
     $('ofDx').textContent=dx;
+    let eq='&#375; = b<sub>0</sub>';for(let k=1;k<=d;k++)eq+=' + b<sub>'+k+'</sub>x'+(k>1?'<sup>'+k+'</sup>':'');
+    $('ofEq').innerHTML='<b>d = '+d+':</b> '+eq+'<br><b>'+(d+1)+' numbers to learn from '+ofTrain.length+' training points.'+(d===1?' The straight line from the regression lab.':d>=9?' Almost one number per point: it can pass through every dot.':'')+'</b>';
     const ex=lin(1,10,36,404),cap=0.5,ey=lin(0,cap,160,14),cl=v=>Math.min(cap,v);
     let g='<line class="ax" x1="36" x2="404" y1="160" y2="160"/>';
     for(let k=1;k<=10;k++)g+='<text x="'+ex(k)+'" y="176" text-anchor="middle">'+k+'</text>';
